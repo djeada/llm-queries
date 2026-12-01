@@ -134,6 +134,27 @@
       "review_days": null,
       "last_verified": null
     },
+    "projects/blender-mcp-small-models/MODEL_RESEARCH.md": {
+      "kind": "project-doc",
+      "freshness": "version-sensitive",
+      "status": "experimental",
+      "review_days": 180,
+      "last_verified": null
+    },
+    "projects/blender-mcp-small-models/README.md": {
+      "kind": "project-doc",
+      "freshness": "version-sensitive",
+      "status": "experimental",
+      "review_days": 180,
+      "last_verified": null
+    },
+    "projects/blender-mcp-small-models/REPORT.md": {
+      "kind": "project-doc",
+      "freshness": "version-sensitive",
+      "status": "experimental",
+      "review_days": 180,
+      "last_verified": null
+    },
     "projects/coding-agent-benchmark/README.md": {
       "kind": "project-doc",
       "freshness": "version-sensitive",
@@ -160,6 +181,13 @@
       "freshness": "evergreen",
       "status": "active",
       "review_days": 365,
+      "last_verified": null
+    },
+    "prompts/blender/snowman_small_model.md": {
+      "kind": "prompt",
+      "freshness": "version-sensitive",
+      "status": "experimental",
+      "review_days": 180,
       "last_verified": null
     },
     "prompts/game_dev/blender_godot_tiny_rpg.md": {

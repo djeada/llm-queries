@@ -43,6 +43,7 @@ For the complete generated file list, use the
 ### Blender and simulation
 
 - [Fluid physics tests](blender/fluid_physics.md)
+- [Snowman in six short prompts (small local model)](blender/snowman_small_model.md)
 
 ### Game development
 

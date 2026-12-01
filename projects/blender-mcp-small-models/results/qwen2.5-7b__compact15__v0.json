@@ -1,0 +1,214 @@
+{
+  "mode": "model",
+  "live": false,
+  "results": [
+    {
+      "task": "basic-prop",
+      "profile": "compact",
+      "tools": 15,
+      "instructions_bytes": 0,
+      "schema_bytes": 5881,
+      "calls": 7,
+      "discovery_calls": 3,
+      "request_bytes": 773,
+      "response_bytes": 2852,
+      "structured_duplicate_bytes": 0,
+      "images": 0,
+      "image_bytes": 0,
+      "errors": 4,
+      "invalid_argument_errors": 0,
+      "repeated_failures": 0,
+      "runtime_seconds": 39.8,
+      "error_codes": [
+        "not_found",
+        "not_found",
+        "not_found",
+        "not_found"
+      ],
+      "context_bytes": 9506,
+      "approx_context_tokens": 2377,
+      "model": "qwen2.5:7b",
+      "python_allowed": false,
+      "context_budget_tokens": 16384,
+      "outcome": "finished",
+      "turns": 2,
+      "peak_prompt_tokens": 2350,
+      "transcript": [
+        {
+          "tool": "blender_capability_search",
+          "arguments": {
+            "query": "bevel modifier"
+          },
+          "ok": true,
+          "reply": "{\"actions\":[{\"action\":\"blender_object_add_modifier\",\"group\":\"modeling\",\"summary\":\"Add a Bevel, Subsurf, Mirror, or Solidify mesh modifier\",\"advertised\":false},{\"action\":\"blender_object_list_modifiers\",\"group\":\"modeling\",\"summary\":\"List the "
+        },
+        {
+          "tool": "blender_capability_search",
+          "arguments": {
+            "query": "material"
+          },
+          "ok": true,
+          "reply": "{\"actions\":[{\"action\":\"blender_material_assign\",\"group\":\"materials\",\"summary\":\"Assign an existing material to an object\",\"advertised\":false},{\"action\":\"blender_material_assign_faces\",\"group\":\"materials\",\"summary\":\"Assign faces to a slot, gi"
+        },
+        {
+          "tool": "blender_object_create",
+          "arguments": {
+            "mesh_type": "cube",
+            "name": "Crate",
+            "size": 2
+          },
+          "ok": true,
+          "reply": "{\"name\":\"Crate\",\"type\":\"MESH\",\"location\":[0.0,0.0,0.0]}"
+        },
+        {
+          "tool": "blender_capability_invoke",
+          "arguments": {
+            "action": "bevel_modifier_add",
+            "arguments": {
+              "object": "Crate"
+            }
+          },
+          "ok": false,
+          "reply": "Unknown action; use blender_capability_search to find action IDs. Did you mean: blender_object_add_modifier, blender_object_list_modifiers, blender_object_remove_modifier?"
+        },
+        {
+          "tool": "blender_capability_describe",
+          "arguments": {
+            "actions": [
+              "material_create",
+              "material_assign"
+            ]
+          },
+          "ok": false,
+          "reply": "Unknown action; use blender_capability_search to find action IDs. Did you mean: blender_material_create, blender_material_assign, blender_material_assign_faces?"
+        },
+        {
+          "tool": "blender_capability_invoke",
+          "arguments": {
+            "action": "material_create",
+            "arguments": {
+              "diffuse_color": [
+                0.5,
+                0.41,
+                0.32
+              ],
+              "name": "BrownMaterial"
+            }
+          },
+          "ok": false,
+          "reply": "Unknown action; use blender_capability_search to find action IDs. Did you mean: blender_material_create, blender_material_assign, blender_material_assign_faces?"
+        },
+        {
+          "tool": "blender_capability_invoke",
+          "arguments": {
+            "action": "material_assign",
+            "arguments": {
+              "material": "BrownMaterial",
+              "object": "Crate"
+            }
+          },
+          "ok": false,
+          "reply": "Unknown action; use blender_capability_search to find action IDs. Did you mean: blender_material_assign, blender_material_assign_faces, blender_material_create?"
+        }
+      ],
+      "checks": {
+        "crate_is_mesh": true,
+        "has_bevel": false,
+        "has_material": false,
+        "material_is_brownish": false
+      },
+      "quality": 0.25,
+      "success": false
+    },
+    {
+      "task": "three-point-lighting",
+      "profile": "compact",
+      "tools": 15,
+      "instructions_bytes": 0,
+      "schema_bytes": 5881,
+      "calls": 1,
+      "discovery_calls": 1,
+      "request_bytes": 79,
+      "response_bytes": 1344,
+      "structured_duplicate_bytes": 0,
+      "images": 0,
+      "image_bytes": 0,
+      "errors": 0,
+      "invalid_argument_errors": 0,
+      "repeated_failures": 0,
+      "runtime_seconds": 35.7,
+      "error_codes": [],
+      "context_bytes": 7304,
+      "approx_context_tokens": 1826,
+      "model": "qwen2.5:7b",
+      "python_allowed": false,
+      "context_budget_tokens": 16384,
+      "outcome": "finished",
+      "turns": 2,
+      "peak_prompt_tokens": 1794,
+      "transcript": [
+        {
+          "tool": "blender_capability_search",
+          "arguments": {
+            "query": "add area light"
+          },
+          "ok": true,
+          "reply": "{\"actions\":[{\"action\":\"blender_light_create\",\"group\":\"lighting\",\"summary\":\"Create a light\",\"advertised\":false},{\"action\":\"blender_light_update\",\"group\":\"lighting\",\"summary\":\"Update an existing light by name\",\"advertised\":false},{\"action\":\"b"
+        }
+      ],
+      "checks": {
+        "three_named_lights": false,
+        "all_area": false,
+        "key_is_strongest": false,
+        "distinct_positions": false
+      },
+      "quality": 0.0,
+      "success": false
+    },
+    {
+      "task": "export",
+      "profile": "compact",
+      "tools": 15,
+      "instructions_bytes": 0,
+      "schema_bytes": 5881,
+      "calls": 1,
+      "discovery_calls": 0,
+      "request_bytes": 98,
+      "response_bytes": 56,
+      "structured_duplicate_bytes": 0,
+      "images": 0,
+      "image_bytes": 0,
+      "errors": 0,
+      "invalid_argument_errors": 0,
+      "repeated_failures": 0,
+      "runtime_seconds": 38.1,
+      "error_codes": [],
+      "context_bytes": 6035,
+      "approx_context_tokens": 1509,
+      "model": "qwen2.5:7b",
+      "python_allowed": false,
+      "context_budget_tokens": 16384,
+      "outcome": "finished",
+      "turns": 2,
+      "peak_prompt_tokens": 1532,
+      "transcript": [
+        {
+          "tool": "blender_object_create",
+          "arguments": {
+            "size": 1,
+            "mesh_type": "cube",
+            "name": "Parcel"
+          },
+          "ok": true,
+          "reply": "{\"name\":\"Parcel\",\"type\":\"MESH\",\"location\":[0.0,0.0,0.0]}"
+        }
+      ],
+      "checks": {
+        "parcel_exists": true,
+        "file_written": false
+      },
+      "quality": 0.5,
+      "success": false
+    }
+  ]
+}

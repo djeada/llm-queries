@@ -5,9 +5,10 @@ Generated from the repository tree and content-registry.json.
 Run python3 scripts/repo_check.py --write-generated after adding, moving,
 removing, or reclassifying content.
 
-## Prompts (12)
+## Prompts (13)
 
 - [prompts/blender/fluid_physics.md](prompts/blender/fluid_physics.md) — active; evergreen
+- [prompts/blender/snowman_small_model.md](prompts/blender/snowman_small_model.md) — experimental; version-sensitive
 - [prompts/game_dev/blender_godot_tiny_rpg.md](prompts/game_dev/blender_godot_tiny_rpg.md) — experimental; version-sensitive
 - [prompts/job_search/interview_questions.md](prompts/job_search/interview_questions.md) — active; evergreen
 - [prompts/job_search/resume.md](prompts/job_search/resume.md) — active; evergreen
@@ -50,8 +51,11 @@ removing, or reclassifying content.
 - [docs/content-lifecycle.md](docs/content-lifecycle.md) — active; evergreen
 - [docs/glossary.md](docs/glossary.md) — active; evergreen
 
-## Projects (3)
+## Projects (6)
 
+- [projects/blender-mcp-small-models/MODEL_RESEARCH.md](projects/blender-mcp-small-models/MODEL_RESEARCH.md) — experimental; version-sensitive
+- [projects/blender-mcp-small-models/README.md](projects/blender-mcp-small-models/README.md) — experimental; version-sensitive
+- [projects/blender-mcp-small-models/REPORT.md](projects/blender-mcp-small-models/REPORT.md) — experimental; version-sensitive
 - [projects/coding-agent-benchmark/README.md](projects/coding-agent-benchmark/README.md) — experimental; version-sensitive
 - [projects/snake-llm/ARCHITECTURE.md](projects/snake-llm/ARCHITECTURE.md) — experimental; version-sensitive
 - [projects/snake-llm/README.md](projects/snake-llm/README.md) — experimental; version-sensitive

@@ -21,6 +21,7 @@ into one undifferentiated Markdown collection.
 | Run a repeatable capability test | [Evaluations](evaluations/README.md) |
 | Run models or coding agents locally | [Local setup guides](local_setup_guides/README.md) |
 | Run a coding-agent repository benchmark | [Coding agent benchmark](projects/coding-agent-benchmark/README.md) |
+| Drive Blender with a small local model | [Blender MCP with small models](projects/blender-mcp-small-models/README.md) |
 | Browse all content | [Content catalog](CATALOG.md) |
 | See what needs maintenance | [Content health](CONTENT_HEALTH.md) |
 | Understand the repo design | [Architecture](docs/architecture.md) |
@@ -160,6 +161,9 @@ executed rather than only described.
   repository tasks with external evaluators and self-tested golden solutions.
 - [Snake LLM](projects/snake-llm/README.md) — a small local-model-driven game
   experiment with proxy smoke tests.
+- [Blender MCP with small models](projects/blender-mcp-small-models/README.md) — which
+  small Ollama models can drive Blender through MCP tools, with scored tasks, a
+  report, and a snowman built from six short prompts.
 
 ## Contributing
 

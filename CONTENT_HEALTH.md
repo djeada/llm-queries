@@ -6,12 +6,12 @@ material is current.
 
 ## Summary
 
-- Registered content files: **53**
+- Registered content files: **57**
 - Active: **29**
-- Experimental: **10**
+- Experimental: **14**
 - Needs review: **0**
 - Historical / archived: **14**
-- Version-sensitive: **13**
+- Version-sensitive: **17**
 
 ## Active version-sensitive content
 
@@ -33,9 +33,13 @@ _None._
 - [evaluations/mcp/paraview-cfd-velocity-field.md](evaluations/mcp/paraview-cfd-velocity-field.md)
 - [evaluations/tool-use/tool-calling.md](evaluations/tool-use/tool-calling.md)
 - [local_setup_guides/image-to-3d-assets.md](local_setup_guides/image-to-3d-assets.md)
+- [projects/blender-mcp-small-models/MODEL_RESEARCH.md](projects/blender-mcp-small-models/MODEL_RESEARCH.md)
+- [projects/blender-mcp-small-models/README.md](projects/blender-mcp-small-models/README.md)
+- [projects/blender-mcp-small-models/REPORT.md](projects/blender-mcp-small-models/REPORT.md)
 - [projects/coding-agent-benchmark/README.md](projects/coding-agent-benchmark/README.md)
 - [projects/snake-llm/ARCHITECTURE.md](projects/snake-llm/ARCHITECTURE.md)
 - [projects/snake-llm/README.md](projects/snake-llm/README.md)
+- [prompts/blender/snowman_small_model.md](prompts/blender/snowman_small_model.md)
 - [prompts/game_dev/blender_godot_tiny_rpg.md](prompts/game_dev/blender_godot_tiny_rpg.md)
 
 ## Historical / dated material

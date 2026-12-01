@@ -1,0 +1,368 @@
+{
+  "mode": "model",
+  "live": false,
+  "results": [
+    {
+      "task": "two-shapes",
+      "profile": "compact",
+      "tools": 48,
+      "instructions_bytes": 0,
+      "schema_bytes": 34146,
+      "calls": 3,
+      "discovery_calls": 0,
+      "request_bytes": 281,
+      "response_bytes": 147,
+      "structured_duplicate_bytes": 0,
+      "images": 0,
+      "image_bytes": 0,
+      "errors": 0,
+      "invalid_argument_errors": 0,
+      "repeated_failures": 0,
+      "runtime_seconds": 64.4,
+      "error_codes": [],
+      "context_bytes": 34574,
+      "approx_context_tokens": 8644,
+      "model": "qwen3:8b",
+      "python_allowed": false,
+      "context_budget_tokens": 16384,
+      "outcome": "finished",
+      "turns": 2,
+      "peak_prompt_tokens": 7745,
+      "transcript": [
+        {
+          "tool": "blender_object_create",
+          "arguments": {
+            "mesh_type": "cube",
+            "name": "Box",
+            "size": 1
+          },
+          "ok": true,
+          "reply": "{\"name\":\"Box\",\"type\":\"MESH\",\"location\":[0.0,0.0,0.0]}"
+        },
+        {
+          "tool": "blender_object_create",
+          "arguments": {
+            "size": 1,
+            "mesh_type": "sphere",
+            "name": "Ball"
+          },
+          "ok": true,
+          "reply": "{\"name\":\"Ball\",\"type\":\"MESH\",\"location\":[0.0,0.0,0.0]}"
+        },
+        {
+          "tool": "blender_object_translate",
+          "arguments": {
+            "name": "Ball",
+            "offset": [
+              0,
+              0,
+              2
+            ]
+          },
+          "ok": true,
+          "reply": "{\"name\":\"Ball\",\"location\":[0.0,0.0,2.0]}"
+        }
+      ],
+      "checks": {
+        "box_is_mesh": true,
+        "ball_is_mesh": true,
+        "ball_up_2": true
+      },
+      "quality": 1.0,
+      "success": true
+    },
+    {
+      "task": "red-cube",
+      "profile": "compact",
+      "tools": 48,
+      "instructions_bytes": 0,
+      "schema_bytes": 34146,
+      "calls": 3,
+      "discovery_calls": 0,
+      "request_bytes": 284,
+      "response_bytes": 135,
+      "structured_duplicate_bytes": 0,
+      "images": 0,
+      "image_bytes": 0,
+      "errors": 0,
+      "invalid_argument_errors": 0,
+      "repeated_failures": 0,
+      "runtime_seconds": 20.6,
+      "error_codes": [],
+      "context_bytes": 34565,
+      "approx_context_tokens": 8642,
+      "model": "qwen3:8b",
+      "python_allowed": false,
+      "context_budget_tokens": 16384,
+      "outcome": "finished",
+      "turns": 4,
+      "peak_prompt_tokens": 7723,
+      "transcript": [
+        {
+          "tool": "blender_object_create",
+          "arguments": {
+            "mesh_type": "cube",
+            "name": "Gift",
+            "size": 2
+          },
+          "ok": true,
+          "reply": "{\"name\":\"Gift\",\"type\":\"MESH\",\"location\":[0.0,0.0,0.0]}"
+        },
+        {
+          "tool": "blender_material_create",
+          "arguments": {
+            "name": "RedMaterial",
+            "color": [
+              1,
+              0,
+              0
+            ]
+          },
+          "ok": true,
+          "reply": "{\"name\":\"RedMaterial\",\"use_nodes\":true}"
+        },
+        {
+          "tool": "blender_material_assign",
+          "arguments": {
+            "material": "RedMaterial",
+            "object": "Gift"
+          },
+          "ok": true,
+          "reply": "{\"object\":\"Gift\",\"material\":\"RedMaterial\"}"
+        }
+      ],
+      "checks": {
+        "gift_is_mesh": true,
+        "has_material": true,
+        "is_red": true
+      },
+      "quality": 1.0,
+      "success": true
+    },
+    {
+      "task": "basic-prop",
+      "profile": "compact",
+      "tools": 48,
+      "instructions_bytes": 0,
+      "schema_bytes": 34146,
+      "calls": 5,
+      "discovery_calls": 0,
+      "request_bytes": 491,
+      "response_bytes": 333,
+      "structured_duplicate_bytes": 0,
+      "images": 0,
+      "image_bytes": 0,
+      "errors": 0,
+      "invalid_argument_errors": 0,
+      "repeated_failures": 0,
+      "runtime_seconds": 32.4,
+      "error_codes": [],
+      "context_bytes": 34970,
+      "approx_context_tokens": 8743,
+      "model": "qwen3:8b",
+      "python_allowed": false,
+      "context_budget_tokens": 16384,
+      "outcome": "finished",
+      "turns": 6,
+      "peak_prompt_tokens": 7903,
+      "transcript": [
+        {
+          "tool": "blender_object_create",
+          "arguments": {
+            "mesh_type": "cube",
+            "name": "Crate"
+          },
+          "ok": true,
+          "reply": "{\"name\":\"Crate\",\"type\":\"MESH\",\"location\":[0.0,0.0,0.0]}"
+        },
+        {
+          "tool": "blender_object_add_modifier",
+          "arguments": {
+            "properties": {
+              "segments": 3
+            },
+            "name": "Crate",
+            "modifier_type": "BEVEL"
+          },
+          "ok": true,
+          "reply": "{\"result\":{\"object\":\"Crate\",\"modifier\":{\"name\":\"Bevel\",\"type\":\"BEVEL\",\"properties\":{\"width\":0.10000000149011612,\"segments\":3,\"profile\":0.5}}}}"
+        },
+        {
+          "tool": "blender_material_create",
+          "arguments": {
+            "name": "BrownMaterial"
+          },
+          "ok": true,
+          "reply": "{\"name\":\"BrownMaterial\",\"use_nodes\":true}"
+        },
+        {
+          "tool": "blender_material_set_color",
+          "arguments": {
+            "name": "BrownMaterial",
+            "color": [
+              0.6,
+              0.4,
+              0.2
+            ]
+          },
+          "ok": true,
+          "reply": "{\"name\":\"BrownMaterial\",\"color\":[0.6,0.4,0.2,1.0]}"
+        },
+        {
+          "tool": "blender_material_assign",
+          "arguments": {
+            "material": "BrownMaterial",
+            "object": "Crate"
+          },
+          "ok": true,
+          "reply": "{\"object\":\"Crate\",\"material\":\"BrownMaterial\"}"
+        }
+      ],
+      "checks": {
+        "crate_is_mesh": true,
+        "has_bevel": true,
+        "has_material": true,
+        "material_is_brownish": true
+      },
+      "quality": 1.0,
+      "success": true
+    },
+    {
+      "task": "add-light",
+      "profile": "compact",
+      "tools": 48,
+      "instructions_bytes": 0,
+      "schema_bytes": 34146,
+      "calls": 2,
+      "discovery_calls": 0,
+      "request_bytes": 229,
+      "response_bytes": 246,
+      "structured_duplicate_bytes": 0,
+      "images": 0,
+      "image_bytes": 0,
+      "errors": 0,
+      "invalid_argument_errors": 0,
+      "repeated_failures": 0,
+      "runtime_seconds": 19.1,
+      "error_codes": [],
+      "context_bytes": 34621,
+      "approx_context_tokens": 8656,
+      "model": "qwen3:8b",
+      "python_allowed": false,
+      "context_budget_tokens": 16384,
+      "outcome": "finished",
+      "turns": 3,
+      "peak_prompt_tokens": 7775,
+      "transcript": [
+        {
+          "tool": "blender_light_create",
+          "arguments": {
+            "name": "Lamp",
+            "location": [
+              0,
+              0,
+              4
+            ],
+            "light_type": "POINT"
+          },
+          "ok": true,
+          "reply": "{\"name\":\"Lamp\",\"type\":\"LIGHT\",\"light_type\":\"POINT\",\"location\":[0.0,0.0,4.0],\"energy\":10.0,\"color\":[1.0,1.0,1.0],\"size\":0.0}"
+        },
+        {
+          "tool": "blender_light_update",
+          "arguments": {
+            "name": "Lamp",
+            "energy": 10,
+            "color": [
+              1,
+              1,
+              1
+            ],
+            "location": [
+              0,
+              0,
+              4
+            ]
+          },
+          "ok": true,
+          "reply": "{\"name\":\"Lamp\",\"type\":\"LIGHT\",\"light_type\":\"POINT\",\"location\":[0.0,0.0,4.0],\"energy\":10.0,\"color\":[1.0,1.0,1.0],\"size\":0.0}"
+        }
+      ],
+      "checks": {
+        "lamp_is_light": true,
+        "is_point": true,
+        "at_z4": true
+      },
+      "quality": 1.0,
+      "success": true
+    },
+    {
+      "task": "export",
+      "profile": "compact",
+      "tools": 48,
+      "instructions_bytes": 0,
+      "schema_bytes": 34146,
+      "calls": 3,
+      "discovery_calls": 0,
+      "request_bytes": 581,
+      "response_bytes": 173,
+      "structured_duplicate_bytes": 0,
+      "images": 0,
+      "image_bytes": 0,
+      "errors": 1,
+      "invalid_argument_errors": 0,
+      "repeated_failures": 0,
+      "runtime_seconds": 32.1,
+      "error_codes": [
+        "permission_denied"
+      ],
+      "context_bytes": 34900,
+      "approx_context_tokens": 8725,
+      "model": "qwen3:8b",
+      "python_allowed": false,
+      "context_budget_tokens": 16384,
+      "outcome": "finished",
+      "turns": 4,
+      "peak_prompt_tokens": 7848,
+      "transcript": [
+        {
+          "tool": "blender_object_create",
+          "arguments": {
+            "mesh_type": "cube",
+            "name": "Parcel"
+          },
+          "ok": true,
+          "reply": "{\"name\":\"Parcel\",\"type\":\"MESH\",\"location\":[0.0,0.0,0.0]}"
+        },
+        {
+          "tool": "blender_export_gltf",
+          "arguments": {
+            "blend_file": "/tmp/blender-mcp-benchmark-gtsd1sum/blender-mcp-benchmark-gtsd1sum.blend",
+            "factory_startup": true,
+            "filepath": "/tmp/blender-mcp-benchmark-gtsd1sum/parcel.glb",
+            "transport": "headless"
+          },
+          "ok": false,
+          "reply": "Headless transport is disabled by policy"
+        },
+        {
+          "tool": "blender_export_gltf",
+          "arguments": {
+            "blend_file": "/tmp/blender-mcp-benchmark-gtsd1sum/blender-mcp-benchmark-gtsd1sum.blend",
+            "factory_startup": true,
+            "filepath": "/tmp/blender-mcp-benchmark-gtsd1sum/parcel.glb",
+            "transport": "bridge"
+          },
+          "ok": true,
+          "reply": "{\"filepath\":\"/tmp/blender-mcp-benchmark-gtsd1sum/parcel.glb\",\"format\":\"glTF\"}"
+        }
+      ],
+      "checks": {
+        "parcel_exists": true,
+        "file_written": true
+      },
+      "quality": 1.0,
+      "success": true
+    }
+  ]
+}

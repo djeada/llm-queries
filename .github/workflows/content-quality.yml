@@ -57,3 +57,13 @@ jobs:
       - name: Run coding agent benchmark self-test
         working-directory: projects/coding-agent-benchmark
         run: make check
+
+  blender-mcp-small-models:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Check the small-model Blender project
+        working-directory: projects/blender-mcp-small-models
+        run: make check
