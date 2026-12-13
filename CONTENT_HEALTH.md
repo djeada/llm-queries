@@ -6,11 +6,11 @@ material is current.
 
 ## Summary
 
-- Registered content files: **57**
+- Registered content files: **58**
 - Active: **29**
 - Experimental: **14**
 - Needs review: **0**
-- Historical / archived: **14**
+- Historical / archived: **15**
 - Version-sensitive: **17**
 
 ## Active version-sensitive content
@@ -58,6 +58,7 @@ _None._
 - [resources/prompt_engineering_google.md](resources/prompt_engineering_google.md)
 - [slides/what_was_different_about_gpt3.md](slides/what_was_different_about_gpt3.md)
 - [snapshots/local-models/deepseek-r1-2025.md](snapshots/local-models/deepseek-r1-2025.md)
+- [snapshots/local-models/state-of-local-llms-2026-12.md](snapshots/local-models/state-of-local-llms-2026-12.md)
 
 ## Policy
 

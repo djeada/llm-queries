@@ -399,6 +399,13 @@
       "status": "historical",
       "review_days": null,
       "last_verified": "2026-09-27"
+    },
+    "snapshots/local-models/state-of-local-llms-2026-12.md": {
+      "kind": "snapshot",
+      "freshness": "dated",
+      "status": "historical",
+      "review_days": null,
+      "last_verified": "2026-12-13"
     }
   }
 }

@@ -91,6 +91,7 @@ removing, or reclassifying content.
 - [slides/what_are_token_embeddings.md](slides/what_are_token_embeddings.md) — active; evergreen
 - [slides/what_was_different_about_gpt3.md](slides/what_was_different_about_gpt3.md) — historical; dated
 
-## Snapshots (1)
+## Snapshots (2)
 
 - [snapshots/local-models/deepseek-r1-2025.md](snapshots/local-models/deepseek-r1-2025.md) — historical; dated
+- [snapshots/local-models/state-of-local-llms-2026-12.md](snapshots/local-models/state-of-local-llms-2026-12.md) — historical; dated
