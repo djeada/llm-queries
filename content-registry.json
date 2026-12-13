@@ -127,13 +127,6 @@
       "review_days": 120,
       "last_verified": "2026-10-03"
     },
-    "news/anthropic_c_compiler.md": {
-      "kind": "news",
-      "freshness": "dated",
-      "status": "historical",
-      "review_days": null,
-      "last_verified": null
-    },
     "projects/blender-mcp-small-models/MODEL_RESEARCH.md": {
       "kind": "project-doc",
       "freshness": "version-sensitive",
@@ -268,6 +261,13 @@
       "last_verified": null
     },
     "resources/ai_index_report_2025.md": {
+      "kind": "reference",
+      "freshness": "dated",
+      "status": "historical",
+      "review_days": null,
+      "last_verified": null
+    },
+    "resources/anthropic_c_compiler.md": {
       "kind": "reference",
       "freshness": "dated",
       "status": "historical",

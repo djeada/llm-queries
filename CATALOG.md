@@ -60,9 +60,10 @@ removing, or reclassifying content.
 - [projects/snake-llm/ARCHITECTURE.md](projects/snake-llm/ARCHITECTURE.md) — experimental; version-sensitive
 - [projects/snake-llm/README.md](projects/snake-llm/README.md) — experimental; version-sensitive
 
-## Resources (5)
+## Resources (6)
 
 - [resources/ai_index_report_2025.md](resources/ai_index_report_2025.md) — historical; dated
+- [resources/anthropic_c_compiler.md](resources/anthropic_c_compiler.md) — historical; dated
 - [resources/gpt_4_1_prompting_guide.md](resources/gpt_4_1_prompting_guide.md) — historical; dated
 - [resources/guide_for_coding_ai_agents.md](resources/guide_for_coding_ai_agents.md) — historical; dated
 - [resources/practical_guide_to_building_agents.md](resources/practical_guide_to_building_agents.md) — historical; dated
@@ -76,10 +77,6 @@ removing, or reclassifying content.
 - [course_reviews/hugging-face-audio.md](course_reviews/hugging-face-audio.md) — historical; dated
 - [course_reviews/hugging-face-llm-intro.md](course_reviews/hugging-face-llm-intro.md) — historical; dated
 - [course_reviews/microsoft-ai-agents-for-beginners.md](course_reviews/microsoft-ai-agents-for-beginners.md) — historical; dated
-
-## News (1)
-
-- [news/anthropic_c_compiler.md](news/anthropic_c_compiler.md) — historical; dated
 
 ## Slides (7)
 

@@ -1,3 +1,4 @@
+# Anthropic's C compiler: notes and first build
 
 > **Status:** historical — source-specific snapshot; not current operational guidance.
 
