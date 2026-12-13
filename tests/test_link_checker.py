@@ -6,6 +6,8 @@ A local HTTP server stands in for real sites so the test needs no network.
 from __future__ import annotations
 
 import importlib.util
+import subprocess
+import tempfile
 import threading
 import unittest
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -87,6 +89,53 @@ class RequestUrlTests(unittest.TestCase):
         host.server_close()  # nothing listens on this port any more
         status, code, _ = checker.request_url(f"http://127.0.0.1:{port}/", timeout=2)
         self.assertEqual((status, code), ("warning", None))
+
+
+class ChangedFilesTests(unittest.TestCase):
+    """--changed-from limits link discovery to Markdown touched by a branch."""
+
+    def git(self, *args):
+        subprocess.run(
+            ["git", "-c", "user.name=t", "-c", "user.email=t@example.com", *args],
+            cwd=self.root, check=True, capture_output=True,
+        )
+
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory(prefix="link-changed-")
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name)
+        self.git("init", "-q", "-b", "main")
+        (self.root / "old.md").write_text("[a](https://example.com/old)\n")
+        (self.root / "notes.txt").write_text("not markdown\n")
+        self.git("add", ".")
+        self.git("commit", "-q", "-m", "base")
+        self.git("switch", "-q", "-c", "topic")
+        (self.root / "new.md").write_text("[b](https://example.com/new)\n")
+        (self.root / "notes.txt").write_text("still not markdown\n")
+        self.git("add", ".")
+        self.git("commit", "-q", "-m", "topic")
+
+    def test_only_changed_markdown_is_listed(self):
+        self.assertEqual(checker.changed_markdown("main", self.root), {"new.md"})
+
+    def test_discovery_is_limited_to_changed_files(self):
+        only = checker.changed_markdown("main", self.root)
+        self.assertEqual(
+            checker.discover_links(self.root, only), {"https://example.com/new": ["new.md"]}
+        )
+
+    def test_without_a_filter_every_file_is_scanned(self):
+        self.assertEqual(
+            set(checker.discover_links(self.root)),
+            {"https://example.com/old", "https://example.com/new"},
+        )
+
+    def test_modified_file_is_included_deleted_file_is_not(self):
+        (self.root / "old.md").write_text("[a](https://example.com/old2)\n")
+        (self.root / "new.md").unlink()
+        self.git("add", "-A")
+        self.git("commit", "-q", "-m", "edit and delete")
+        self.assertEqual(checker.changed_markdown("main", self.root), {"old.md"})
 
 
 if __name__ == "__main__":

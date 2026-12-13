@@ -7,16 +7,24 @@ on:
       - main
   schedule:
     - cron: "0 7 * * 1"
+  workflow_dispatch:
 
 permissions:
   contents: read
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   repository-checks:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Check out repository
         uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
 
       - name: Validate repository structure
         run: make check-content
@@ -24,16 +32,22 @@ jobs:
       - name: Validate executable evaluation layer
         run: make check-evals
 
+      - name: Check links in changed Markdown
+        if: github.event_name == 'pull_request'
+        run: make check-changed-links BASE=origin/${{ github.base_ref }}
+
+      # Time-based checks: run weekly, or on demand from the Actions tab.
       - name: Enforce freshness deadlines
-        if: github.event_name == 'schedule'
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         run: make freshness
 
-      - name: Check external source links
-        if: github.event_name == 'schedule'
+      - name: Check all external source links
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         run: make check-links
 
   snake-project:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Check out repository
         uses: actions/checkout@v7
@@ -50,6 +64,7 @@ jobs:
 
   coding-agent-benchmark:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Check out repository
         uses: actions/checkout@v7
@@ -60,6 +75,7 @@ jobs:
 
   blender-mcp-small-models:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Check out repository
         uses: actions/checkout@v7

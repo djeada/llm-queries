@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Check external Markdown links without third-party dependencies.
 
-Designed primarily for scheduled maintenance. A link fails the check only when
+Run on a schedule for the whole repository, and on pull requests for the
+Markdown files they change (--changed-from). A link fails the check only when
 a GET request returns a hard missing response (404/410); authentication blocks,
 rate limits, server errors, and network failures are reported as warnings so a
 transient outage does not make the repository unhealthy.
@@ -12,6 +13,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import subprocess
 import sys
 import urllib.error
 import urllib.parse
@@ -36,10 +38,20 @@ HARD_HTTP_CODES = {404, 410}
 USER_AGENT = "llm-queries-link-check/1.0 (+https://github.com/djeada/llm-queries)"
 
 
-def markdown_files() -> Iterable[Path]:
-    for path in sorted(ROOT.rglob("*.md")):
+def markdown_files(root: Path = ROOT) -> Iterable[Path]:
+    for path in sorted(root.rglob("*.md")):
         if ".git" not in path.parts:
             yield path
+
+
+def changed_markdown(base_ref: str, root: Path = ROOT) -> set[str]:
+    """Markdown files added or modified since the merge base with base_ref."""
+    diff = subprocess.run(
+        ["git", "diff", "--name-only", "--diff-filter=AM",
+         f"{base_ref}...HEAD", "--", "*.md"],
+        cwd=root, capture_output=True, text=True, check=True,
+    )
+    return {line for line in diff.stdout.splitlines() if line}
 
 
 def strip_fenced_code(text: str) -> str:
@@ -67,10 +79,14 @@ def should_skip(url: str) -> bool:
     return False
 
 
-def discover_links() -> dict[str, list[str]]:
+def discover_links(
+    root: Path = ROOT, only: set[str] | None = None
+) -> dict[str, list[str]]:
     sources: dict[str, list[str]] = {}
-    for path in markdown_files():
-        relative = path.relative_to(ROOT).as_posix()
+    for path in markdown_files(root):
+        relative = path.relative_to(root).as_posix()
+        if only is not None and relative not in only:
+            continue
         for url in iter_urls(path.read_text(encoding="utf-8")):
             if should_skip(url):
                 continue
@@ -115,6 +131,12 @@ def main() -> int:
     parser.add_argument("--timeout", type=float, default=12.0)
     parser.add_argument("--json-output", type=Path)
     parser.add_argument(
+        "--changed-from",
+        metavar="REF",
+        help="Only check links in Markdown files changed since the merge base "
+        "with REF (for pull requests).",
+    )
+    parser.add_argument(
         "--max-links",
         type=int,
         default=0,
@@ -122,7 +144,8 @@ def main() -> int:
     )
     args = parser.parse_args()
 
-    links = discover_links()
+    only = changed_markdown(args.changed_from) if args.changed_from else None
+    links = discover_links(only=only)
     urls = sorted(links)
     if args.max_links > 0:
         urls = urls[: args.max_links]
