@@ -12,7 +12,7 @@ Describe the change and why it belongs in this repository.
 - [ ] Repository maintenance
 
 If a content file was added, moved, or reclassified, update
-`content-registry.json`.
+`content-registry.json` and run `make generate`.
 
 For active version-sensitive content, include a real **Last verified** date in
 the document and registry. Do not bump the date without checking the
@@ -20,7 +20,8 @@ instructions.
 
 ## Validation
 
-- [ ] Ran `python3 scripts/repo_check.py --write-generated` when registry/content paths changed
-- [ ] Ran `python3 scripts/repo_check.py`
-- [ ] Checked current product/version claims against primary sources
-- [ ] Added observable pass criteria for new evaluations
+- [ ] `make check` passes
+- [ ] The file belongs in the chosen directory
+- [ ] Current product/version claims were checked against primary sources
+- [ ] Historical material has a visible status banner and a source URL
+- [ ] New evaluations have observable pass criteria

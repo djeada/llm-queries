@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Check external Markdown links without third-party dependencies.
 
-Designed primarily for scheduled maintenance. Hard missing responses (404/410)
-fail the check; authentication blocks, rate limits, server errors, and network
-failures are reported as warnings so a transient outage does not make the
-repository unhealthy.
+Run on a schedule for the whole repository, and on pull requests for the
+Markdown files they change (--changed-from). A link fails the check only when
+a GET request returns a hard missing response (404/410); authentication blocks,
+rate limits, server errors, and network failures are reported as warnings so a
+transient outage does not make the repository unhealthy.
 """
 
 from __future__ import annotations
@@ -12,6 +13,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import subprocess
 import sys
 import urllib.error
 import urllib.parse
@@ -32,15 +34,24 @@ REFERENCE_LINK_RE = re.compile(
 )
 AUTOLINK_RE = re.compile(r"<(https?://[^>\s]+)>")
 
-SOFT_HTTP_CODES = {401, 403, 408, 425, 429}
 HARD_HTTP_CODES = {404, 410}
 USER_AGENT = "llm-queries-link-check/1.0 (+https://github.com/djeada/llm-queries)"
 
 
-def markdown_files() -> Iterable[Path]:
-    for path in sorted(ROOT.rglob("*.md")):
+def markdown_files(root: Path = ROOT) -> Iterable[Path]:
+    for path in sorted(root.rglob("*.md")):
         if ".git" not in path.parts:
             yield path
+
+
+def changed_markdown(base_ref: str, root: Path = ROOT) -> set[str]:
+    """Markdown files added or modified since the merge base with base_ref."""
+    diff = subprocess.run(
+        ["git", "diff", "--name-only", "--diff-filter=AM",
+         f"{base_ref}...HEAD", "--", "*.md"],
+        cwd=root, capture_output=True, text=True, check=True,
+    )
+    return {line for line in diff.stdout.splitlines() if line}
 
 
 def strip_fenced_code(text: str) -> str:
@@ -68,10 +79,14 @@ def should_skip(url: str) -> bool:
     return False
 
 
-def discover_links() -> dict[str, list[str]]:
+def discover_links(
+    root: Path = ROOT, only: set[str] | None = None
+) -> dict[str, list[str]]:
     sources: dict[str, list[str]] = {}
-    for path in markdown_files():
-        relative = path.relative_to(ROOT).as_posix()
+    for path in markdown_files(root):
+        relative = path.relative_to(root).as_posix()
+        if only is not None and relative not in only:
+            continue
         for url in iter_urls(path.read_text(encoding="utf-8")):
             if should_skip(url):
                 continue
@@ -79,42 +94,48 @@ def discover_links() -> dict[str, list[str]]:
     return sources
 
 
-def request_url(url: str, timeout: float) -> tuple[str, int | None, str]:
+def open_url(url: str, method: str, timeout: float) -> tuple[int, str]:
     headers = {"User-Agent": USER_AGENT, "Accept": "*/*"}
+    if method == "GET":
+        headers["Range"] = "bytes=0-0"
+    request = urllib.request.Request(url, headers=headers, method=method)
+    with urllib.request.urlopen(request, timeout=timeout) as response:
+        return response.getcode(), response.geturl()
 
-    for method in ("HEAD", "GET"):
-        request_headers = dict(headers)
-        if method == "GET":
-            request_headers["Range"] = "bytes=0-0"
-        request = urllib.request.Request(
-            url,
-            headers=request_headers,
-            method=method,
-        )
-        try:
-            with urllib.request.urlopen(request, timeout=timeout) as response:
-                code = response.getcode()
-                return "ok", code, response.geturl()
-        except urllib.error.HTTPError as exc:
-            if method == "HEAD" and exc.code in {400, 405, 501}:
-                continue
-            if exc.code in HARD_HTTP_CODES:
-                return "broken", exc.code, url
-            if exc.code in SOFT_HTTP_CODES or exc.code >= 500:
-                return "warning", exc.code, url
-            return "warning", exc.code, url
-        except (urllib.error.URLError, TimeoutError, OSError) as exc:
-            if method == "HEAD":
-                continue
-            return "warning", None, str(exc)
 
-    return "warning", None, "no usable response"
+def request_url(url: str, timeout: float) -> tuple[str, int | None, str]:
+    """Classify one URL as ok, broken, or warning.
+
+    HEAD is only a cheap first attempt. Some servers (Kaggle, for one) answer
+    HEAD with 404 while serving the same URL normally to GET, so any HEAD
+    failure falls through to a ranged GET and only the GET result can mark a
+    link broken.
+    """
+    try:
+        code, final_url = open_url(url, "HEAD", timeout)
+        return "ok", code, final_url
+    except (urllib.error.URLError, TimeoutError, OSError):
+        pass  # HTTPError is a URLError subclass; let GET decide.
+
+    try:
+        code, final_url = open_url(url, "GET", timeout)
+        return "ok", code, final_url
+    except urllib.error.HTTPError as exc:
+        return ("broken" if exc.code in HARD_HTTP_CODES else "warning"), exc.code, url
+    except (urllib.error.URLError, TimeoutError, OSError) as exc:
+        return "warning", None, str(exc)
 
 
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--timeout", type=float, default=12.0)
     parser.add_argument("--json-output", type=Path)
+    parser.add_argument(
+        "--changed-from",
+        metavar="REF",
+        help="Only check links in Markdown files changed since the merge base "
+        "with REF (for pull requests).",
+    )
     parser.add_argument(
         "--max-links",
         type=int,
@@ -123,7 +144,8 @@ def main() -> int:
     )
     args = parser.parse_args()
 
-    links = discover_links()
+    only = changed_markdown(args.changed_from) if args.changed_from else None
+    links = discover_links(only=only)
     urls = sorted(links)
     if args.max_links > 0:
         urls = urls[: args.max_links]

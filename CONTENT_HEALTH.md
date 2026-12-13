@@ -6,11 +6,11 @@ material is current.
 
 ## Summary
 
-- Registered content files: **57**
+- Registered content files: **58**
 - Active: **29**
 - Experimental: **14**
 - Needs review: **0**
-- Historical / archived: **14**
+- Historical / archived: **15**
 - Version-sensitive: **17**
 
 ## Active version-sensitive content
@@ -50,14 +50,15 @@ _None._
 - [course_reviews/hugging-face-audio.md](course_reviews/hugging-face-audio.md)
 - [course_reviews/hugging-face-llm-intro.md](course_reviews/hugging-face-llm-intro.md)
 - [course_reviews/microsoft-ai-agents-for-beginners.md](course_reviews/microsoft-ai-agents-for-beginners.md)
-- [news/anthropic_c_compiler.md](news/anthropic_c_compiler.md)
 - [resources/ai_index_report_2025.md](resources/ai_index_report_2025.md)
+- [resources/anthropic_c_compiler.md](resources/anthropic_c_compiler.md)
 - [resources/gpt_4_1_prompting_guide.md](resources/gpt_4_1_prompting_guide.md)
 - [resources/guide_for_coding_ai_agents.md](resources/guide_for_coding_ai_agents.md)
 - [resources/practical_guide_to_building_agents.md](resources/practical_guide_to_building_agents.md)
 - [resources/prompt_engineering_google.md](resources/prompt_engineering_google.md)
 - [slides/what_was_different_about_gpt3.md](slides/what_was_different_about_gpt3.md)
 - [snapshots/local-models/deepseek-r1-2025.md](snapshots/local-models/deepseek-r1-2025.md)
+- [snapshots/local-models/state-of-local-llms-2026-12.md](snapshots/local-models/state-of-local-llms-2026-12.md)
 
 ## Policy
 

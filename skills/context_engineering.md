@@ -4,7 +4,7 @@ Use this prompt to decide what information an LLM should receive, how it should
 be structured, and what should be omitted, summarized, retrieved, or placed in a
 separate step.
 
-## Best For
+## Best for
 
 - Long-context tasks.
 - Codebase, document, or research synthesis.
@@ -12,7 +12,7 @@ separate step.
 - Designing reusable prompt templates with source material.
 - Deciding between stuffing context, summarizing it, or using retrieval.
 
-## Required Input
+## Required input
 
 - Task the model must perform.
 - Available context or source types.
@@ -93,7 +93,7 @@ Return:
 5. Source labels or citation handles to keep.
 ```
 
-## Review Checklist
+## Review checklist
 
 - The context plan is tied to the actual task.
 - Missing information is explicit.

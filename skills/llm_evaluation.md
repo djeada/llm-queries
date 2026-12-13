@@ -4,7 +4,7 @@ Use this prompt to build a lightweight evaluation plan for prompts, models,
 agents, or RAG workflows. It turns subjective output quality into test cases,
 rubrics, failure categories, and regression checks.
 
-## Best For
+## Best for
 
 - Comparing prompt versions.
 - Choosing between models for a task.
@@ -12,7 +12,7 @@ rubrics, failure categories, and regression checks.
 - Catching regressions in format, accuracy, safety, or usefulness.
 - Reviewing outputs from coding agents, assistants, or content workflows.
 
-## Required Input
+## Required input
 
 - Task being evaluated.
 - Example inputs and expected qualities.
@@ -89,7 +89,7 @@ Return:
 5. Whether this version passes the stated threshold.
 ```
 
-## Review Checklist
+## Review checklist
 
 - Test cases cover common and high-risk failures.
 - The rubric uses observable criteria.

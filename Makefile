@@ -1,6 +1,9 @@
 SHELL := /bin/bash
 
-.PHONY: help check check-content check-evals check-projects check-links generate freshness
+.PHONY: help check check-content check-evals check-projects check-links check-changed-links generate freshness
+
+# Base ref for check-changed-links (the branch a pull request targets).
+BASE ?= origin/main
 
 help:
 	@echo "llm-queries maintenance targets:"
@@ -9,12 +12,15 @@ help:
 	@echo "  make freshness       Enforce review deadlines for current content"
 	@echo "  make check-evals     Validate and regression-test executable eval specs"
 	@echo "  make check-projects  Run checks for runnable projects"
-	@echo "  make check-links     Check external Markdown links (networked)"
+	@echo "  make check-links     Check every external Markdown link (networked)"
+	@echo "  make check-changed-links  Check links only in Markdown changed since BASE (default origin/main)"
 
 check: check-content check-evals check-projects
 
 check-content:
-	python3 -m py_compile scripts/repo_check.py scripts/run_evals.py scripts/compare_eval_reports.py scripts/check_external_links.py
+	find scripts tests local_setup_guides -name '*.py' -print0 | xargs -0 -r python3 -m py_compile
+	find local_setup_guides -name '*.sh' -print0 | xargs -0 -r -n1 bash -n
+	find local_setup_guides -name '*.json' -print0 | xargs -0 -r -n1 python3 -m json.tool > /dev/null
 	python3 scripts/repo_check.py
 
 check-evals:
@@ -44,6 +50,9 @@ check-projects:
 
 check-links:
 	python3 scripts/check_external_links.py
+
+check-changed-links:
+	python3 scripts/check_external_links.py --changed-from $(BASE)
 
 generate:
 	python3 scripts/repo_check.py --write-generated

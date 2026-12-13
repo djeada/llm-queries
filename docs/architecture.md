@@ -52,7 +52,7 @@ Maintained repository documentation and durable reference material, including
 the architecture, lifecycle policy, and glossary. These files are registered
 and validated like other managed content.
 
-### `resources/`, `course_reviews/`, `news/`, `snapshots/`
+### `resources/`, `course_reviews/`, `snapshots/`
 
 Source-specific or dated material. These preserve context but are not treated as
 current operational guidance.
@@ -100,12 +100,6 @@ Do not hand-edit either file.
 Normal PR CI checks structure. A scheduled job runs strict freshness checks so
 time itself can make CI fail when a supposedly current guide becomes overdue.
 
-## Design principle
-
-A file can be **useful but historical**. The architecture makes that state
-explicit instead of forcing maintainers to either delete old material or leave
-it looking current.
-
 ## Executable evaluations
 
 Machine-readable cases live under `evaluations/specs/`. The provider-neutral
@@ -118,7 +112,12 @@ vendor or serving stack.
 
 ## Network maintenance
 
-Internal links are checked on every pull request. External source links are
-audited by `scripts/check_external_links.py` on the scheduled maintenance run.
-Only hard missing responses such as HTTP 404/410 fail that check; authentication
-blocks, rate limits, and transient network/server failures are warnings.
+Internal links are checked on every pull request. External links are audited
+by `scripts/check_external_links.py`: pull requests check only the Markdown
+files they change (`--changed-from`), and the weekly scheduled run (or a manual
+run from the Actions tab) checks every link.
+
+A link fails the check only when a `GET` request returns HTTP 404 or 410. `HEAD`
+is used as a cheap first attempt but is never trusted on its own, because some
+servers reject it for pages they serve normally. Authentication blocks, rate
+limits, and transient network or server failures are warnings.

@@ -9,7 +9,7 @@ Three small Blender scene prompts for testing realistic liquid simulation. Each 
 - Evaluating viscosity, splashing, buoyancy, overflow, and surface tension
 - Small projects that can be rendered and reviewed quickly
 
-## Expected Output
+## Expected output
 
 For each prompt, produce a Blender scene or build plan that prioritizes physically believable fluid motion over exaggerated effects. Keep the scene scope small, use realistic scale and materials, and make the fluid behavior easy to inspect from a close-up camera.
 

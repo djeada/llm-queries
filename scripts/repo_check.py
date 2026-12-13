@@ -30,14 +30,13 @@ CONTENT_ROOTS = (
     ("projects", "Projects"),
     ("resources", "Resources"),
     ("course_reviews", "Course reviews"),
-    ("news", "News"),
     ("slides", "Slides"),
     ("snapshots", "Snapshots"),
 )
 
 ALLOWED_KINDS = {
     "prompt", "skill", "evaluation", "guide", "project-doc",
-    "reference", "course-review", "news", "slide", "snapshot",
+    "reference", "course-review", "slide", "snapshot",
     "documentation", "glossary",
 }
 ALLOWED_FRESHNESS = {"evergreen", "version-sensitive", "dated"}
@@ -150,7 +149,7 @@ def check_registry(entries: dict[str, dict]) -> list[str]:
             else ""
         )
 
-        if not H1_RE.search(source_text):
+        if not H1_RE.search(strip_fenced_code(source_text)):
             errors.append(f"{path}: managed content needs a level-1 title")
 
         if status in {"experimental", "needs-review", "historical", "archived"}:

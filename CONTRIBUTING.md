@@ -6,48 +6,23 @@ quickly it can become stale.
 
 ## Before you start
 
-Choose the right area:
-
-- `prompts/` — reusable prompt templates
-- `skills/` — repeatable LLM workflow playbooks
-- `evaluations/` — observable benchmark and tool/MCP test suites
-- `local_setup_guides/` — version-sensitive setup instructions
-- `resources/` — summaries of external sources
-- `course_reviews/` — dated course notes and reviews
-- `slides/` — teaching material
-- `news/` — dated development notes
-- `projects/` — runnable experiments
-- `snapshots/` — superseded or intentionally historical guidance
-
-Read [the content lifecycle](docs/content-lifecycle.md) before adding current
+Pick the directory from the [layout table in the README](README.md#layout) and
+read the [content lifecycle](docs/content-lifecycle.md) before adding current
 model, product, API, or tooling claims.
 
-## Local validation
+## Validation
 
-The repository maintenance scripts use only the Python standard library. Run:
-
-```bash
-make check
-```
-
-This validates content, executable eval fixtures, and runnable project smoke
-tests.
-
-The content checker verifies:
-
-- local Markdown links resolve to files or directories in the repository
-- every content file is represented in `content-registry.json`
-- registry metadata is valid and active current guides expose matching verification dates
-- `CATALOG.md` and `CONTENT_HEALTH.md` match the registry
-
-After adding, moving, deleting, or reclassifying content:
+The maintenance scripts use only the Python standard library.
 
 ```bash
-make generate
-make check
+make check      # run before opening a PR; CI runs the same checks
+make generate   # after adding, moving, deleting, or reclassifying content
 ```
 
-CI runs the same validation on pull requests and on `main`.
+`make generate` refreshes `CATALOG.md` and `CONTENT_HEALTH.md` from
+`content-registry.json`. Every content file needs a registry entry; see
+[`docs/architecture.md`](docs/architecture.md#validation-boundary) for what the
+checker enforces.
 
 ## File names
 
@@ -55,14 +30,12 @@ Use lowercase kebab-case for new files when practical:
 
 ```text
 good: prompt-debugging.md
-good: local-models-intro.md
 avoid: My New Prompt.md
 ```
 
-The repository contains legacy underscore-style names. They do not need to be
-renamed solely for style because unnecessary renames break links and history.
-When a file is already widely linked, stability is more important than cosmetic
-consistency.
+Legacy underscore-style names do not need renaming. Renames break links and
+history, so stability beats cosmetic consistency for files that are already
+linked.
 
 ## Markdown structure
 
@@ -93,6 +66,10 @@ Brief purpose and when to use it.
 Prompt text...
 \`\`\`
 
+## Example
+
+Optional: a sample input and the output it should produce.
+
 ## Notes
 
 Limitations, variations, and any real test information.
@@ -103,24 +80,15 @@ recorded.
 
 ## Freshness rules
 
-### Evergreen material
+- **Evergreen:** avoid unnecessary product/model names. Prefer concepts,
+  constraints, and evaluation criteria that survive model churn.
+- **Version-sensitive:** include a verification note near the top, and update
+  the date only after actually checking the instructions:
 
-Avoid unnecessary product/model names. Prefer concepts, constraints, and
-evaluation criteria that survive model churn.
+  > **Freshness:** version-sensitive · **Last verified:** YYYY-MM-DD
 
-### Version-sensitive material
-
-When adding or materially updating version-sensitive instructions, include a
-real verification note near the top:
-
-> **Freshness:** version-sensitive · **Last verified:** YYYY-MM-DD
-
-Only update the date after actually checking the instructions.
-
-### Dated snapshots
-
-Keep dates, versions, and original context visible. Add a newer companion note
-instead of rewriting a historical snapshot as if it were current.
+- **Dated snapshots:** keep dates, versions, and original context visible. Add
+  a newer companion note instead of rewriting history.
 
 ## Sources
 
@@ -131,28 +99,11 @@ instead of rewriting a historical snapshot as if it were current.
 
 ## Projects
 
-A runnable project should be self-contained under `projects/<name>/` and have
-its own README with:
+A runnable project is self-contained under `projects/<name>/` with its own
+README covering status and purpose, setup and run instructions, dependencies,
+known limitations, and where LLM/model assumptions enter the design. Do not add
+repository-root dependencies for a single project.
 
-- status and purpose
-- setup/run instructions
-- dependencies
-- known limitations
-- where LLM/model assumptions enter the design
+## Pull requests
 
-Do not add repository-root application dependencies for a single project.
-
-## Pull request checklist
-
-Before opening a PR:
-
-- [ ] The file belongs in the chosen directory.
-- [ ] Version-sensitive claims have a real verification date when applicable.
-- [ ] New facts are sourced appropriately.
-- [ ] `make check` passes.
-- [ ] `content-registry.json` was updated when content was added, moved, or reclassified.
-- [ ] Generated files were refreshed with `make generate`.
-- [ ] Historical/source-specific material has a visible status banner and source URL.
-- [ ] New executable evals include observable checks rather than hidden-reasoning criteria.
-- [ ] The PR explains whether the change is evergreen, version-sensitive, a
-      dated snapshot, a project, or repository maintenance.
+The [pull request template](.github/PULL_REQUEST_TEMPLATE.md) is the checklist.

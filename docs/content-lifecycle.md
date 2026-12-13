@@ -106,28 +106,10 @@ individual content artifacts.
 
 ## Generated files
 
-Do not hand-edit:
-
-- `CATALOG.md`
-- `CONTENT_HEALTH.md`
-
-Regenerate them with:
-
-```bash
-python3 scripts/repo_check.py --write-generated
-```
-
-Then validate:
-
-```bash
-python3 scripts/repo_check.py
-```
-
-To test review deadlines explicitly:
-
-```bash
-python3 scripts/repo_check.py --strict-freshness
-```
+`CATALOG.md` and `CONTENT_HEALTH.md` are generated from the registry; do not
+edit them by hand. Run `make generate` after changing content, `make check` to
+validate, and `make freshness` to test review deadlines. Underlying commands are
+in the [`Makefile`](../Makefile).
 
 ## Review rules
 

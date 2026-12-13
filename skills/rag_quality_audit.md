@@ -4,14 +4,14 @@ Use this prompt to audit retrieval-augmented generation workflows. It separates
 retrieval problems from generation problems and checks whether answers are
 grounded in the retrieved sources.
 
-## Best For
+## Best for
 
 - Debugging hallucinations in RAG systems.
 - Checking chunking, retrieval, reranking, and citation quality.
 - Improving knowledge-base question answering.
 - Reviewing whether retrieved context actually supports the final answer.
 
-## Required Input
+## Required input
 
 - User question.
 - Retrieved chunks with source labels.
@@ -95,7 +95,7 @@ Return:
 6. Evaluation cases to confirm improvement.
 ```
 
-## Review Checklist
+## Review checklist
 
 - Retrieval and generation are judged separately.
 - Unsupported claims are listed explicitly.

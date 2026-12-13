@@ -1,83 +1,36 @@
-.lightpad*
-# Operating System Files
+# OS
 .DS_Store
-.DS_Store?
 ._*
-.Spotlight-V100
-.Trashes
-ehthumbs.db
 Thumbs.db
 Desktop.ini
 
-# IDE and Editor Files
+# Editors
 .vscode/
 .idea/
 *.swp
-*.swo
 *~
-*.sublime-project
-*.sublime-workspace
-.project
-.settings/
-.classpath
-
-# Temporary Files
-*.tmp
-*.temp
-*.log
-*.bak
-*.backup
-*~
+.lightpad*
 
 # Python
 __pycache__/
 *.py[cod]
-*$py.class
-*.so
-.Python
-env/
+.venv/
 venv/
-ENV/
-build/
-develop-eggs/
-dist/
-downloads/
-eggs/
-.eggs/
-lib/
-lib64/
-parts/
-sdist/
-var/
-wheels/
-*.egg-info/
-.installed.cfg
-*.egg
+.ruff_cache/
+.pytest_cache/
 
-# Node.js
+# Node
 node_modules/
 npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-package-lock.json
-.npm
 
-# Environment Variables
+# Local config and secrets
 .env
 .env.local
 .env.*.local
 
-# Build outputs
-*.out
-*.exe
-*.o
-*.obj
-
-# Archives
-*.zip
-*.tar.gz
-*.rar
-*.7z
-
-# Local test files
-/tmp/
+# Model weights and run output
+*.gguf
+*.gguf.part
+*.safetensors
+*.log
+*.tmp
