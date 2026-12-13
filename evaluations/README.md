@@ -55,9 +55,6 @@ python3 scripts/run_evals.py evaluations/specs/core.jsonl \
 The runner does not know about a model vendor. Any wrapper command can be used,
 including scripts that call hosted APIs or agent harnesses.
 
-Reports include the evaluation-spec SHA-256 and current Git commit so results
-can be tied back to the exact benchmark definition.
-
 ## Compare two runs
 
 ```bash
@@ -67,20 +64,23 @@ python3 scripts/compare_eval_reports.py \
   --require-same-spec
 ```
 
-The comparator reports case-level regressions, improvements, and score changes.
-It validates result rows and calculates displayed summaries from those rows.
-It exits with status 1 when a previously passing case fails or any baseline case
-is missing from the candidate. New candidate cases are reported but are allowed
-unless strict comparison is requested.
+The comparator reports case-level regressions, improvements, and score changes,
+recalculating summaries from the result rows.
 
-`--require-same-spec` requires a valid SHA-256 digest in both reports, matching
-digests, and identical case IDs. Missing hashes (including schema v1 reports),
-different specs, changed case sets in strict mode, and malformed reports exit
-with status 2. Schema v1 reports remain comparable without the strict flag.
+| Condition (checked in this order) | Exit status |
+| --- | --- |
+| A report is malformed | 2 |
+| `--require-same-spec` is set and a spec hash is missing or invalid (including schema v1 reports), the hashes differ, or the case IDs differ | 2 |
+| A previously passing case now fails, or a baseline case is missing from the candidate | 1 |
+| Otherwise (new candidate cases are reported and allowed) | 0 |
 
-Run `make check-evals` for offline regression tests of these failure paths and
-the Makefile gate, followed by two fixture runs that must each pass every case.
-Temporary reports are removed on both success and failure.
+Without the strict flag, schema v1 reports remain comparable. Reports record the
+evaluation-spec SHA-256 and Git commit, so results trace back to the exact
+benchmark definition.
+
+`make check-evals` runs offline regression tests for these failure paths and the
+Makefile gate, then two fixture runs that must each pass every case. Temporary
+reports are removed on success and failure.
 
 ## JSONL case contract
 
@@ -148,5 +148,3 @@ A result should record enough context to reproduce the run:
 - failures and retries
 
 Do not compare runs as equivalent when those conditions materially differ.
-
-For the complete repository inventory, see [`CATALOG.md`](../CATALOG.md).

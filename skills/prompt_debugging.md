@@ -4,14 +4,14 @@ Use this prompt when an LLM produces vague, incorrect, overlong, brittle, or
 inconsistent output. It diagnoses the prompt, identifies likely failure modes,
 and rewrites it with a testable structure.
 
-## Best For
+## Best for
 
 - Improving unreliable prompt templates.
 - Debugging hallucinations, verbosity, ignored constraints, or format drift.
 - Converting vague instructions into a reusable workflow.
 - Comparing two prompt versions against the same examples.
 
-## Required Input
+## Required input
 
 - Current prompt.
 - Desired output.
@@ -93,7 +93,7 @@ Return:
 4. A merged version that keeps the strongest parts.
 ```
 
-## Review Checklist
+## Review checklist
 
 - The rewritten prompt has a clear role, task, inputs, rules, and output format.
 - Failure modes are testable.

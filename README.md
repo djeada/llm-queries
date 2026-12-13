@@ -34,8 +34,8 @@ Markdown. See the [content lifecycle](docs/content-lifecycle.md).
 | `evaluations/` | Capability tests with observable pass criteria | Experimental |
 | `local_setup_guides/` | Commands intended to work now | Version-sensitive |
 | `projects/` | Self-contained runnable experiments | Per project |
-| `resources/` | Summaries of external sources | Dated |
-| `course_reviews/`, `news/` | Course notes and development notes | Historical |
+| `resources/` | Summaries of and notes on external sources | Dated |
+| `course_reviews/` | Course notes and reviews | Historical |
 | `slides/` | Teaching material | Evergreen or historical |
 | `snapshots/` | Superseded guidance kept for reference | Historical |
 | `docs/` | Architecture, lifecycle policy, glossary | Maintained |
@@ -54,8 +54,10 @@ make generate   # refresh CATALOG.md and CONTENT_HEALTH.md after adding, moving,
 make help       # all targets
 ```
 
-A weekly scheduled run also enforces review deadlines on active
-version-sensitive guides (`make freshness`) and checks external links
+Pull requests also check external links in the Markdown they change
+(`make check-changed-links`). A weekly scheduled run, which can also be started
+by hand from the Actions tab, enforces review deadlines on active
+version-sensitive guides (`make freshness`) and checks every external link
 (`make check-links`), so a repository can turn unhealthy purely because time
 passed. Contribution rules are in [`CONTRIBUTING.md`](CONTRIBUTING.md); the
 direction of the repository is in the [roadmap](ROADMAP.md) and the

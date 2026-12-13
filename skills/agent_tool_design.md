@@ -4,7 +4,7 @@ Use this prompt when an LLM workflow needs tools, actions, approvals, or
 multi-step execution. It helps design clear tool interfaces and guardrails before
 implementation.
 
-## Best For
+## Best for
 
 - Designing tool schemas for agents.
 - Deciding what should be a tool versus prompt-only behavior.
@@ -12,7 +12,7 @@ implementation.
 - Debugging failed tool calls or brittle agent workflows.
 - Planning single-agent or multi-agent task decomposition.
 
-## Required Input
+## Required input
 
 - Agent objective.
 - Tasks the agent must perform.
@@ -99,7 +99,7 @@ Return:
 5. Regression tests to add.
 ```
 
-## Review Checklist
+## Review checklist
 
 - Tool responsibilities are narrow and explicit.
 - Side effects and approval rules are clear.

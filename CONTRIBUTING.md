@@ -66,6 +66,10 @@ Brief purpose and when to use it.
 Prompt text...
 \`\`\`
 
+## Example
+
+Optional: a sample input and the output it should produce.
+
 ## Notes
 
 Limitations, variations, and any real test information.
