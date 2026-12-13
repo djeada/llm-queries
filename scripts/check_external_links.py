@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Check external Markdown links without third-party dependencies.
 
-Designed primarily for scheduled maintenance. Hard missing responses (404/410)
-fail the check; authentication blocks, rate limits, server errors, and network
-failures are reported as warnings so a transient outage does not make the
-repository unhealthy.
+Designed primarily for scheduled maintenance. A link fails the check only when
+a GET request returns a hard missing response (404/410); authentication blocks,
+rate limits, server errors, and network failures are reported as warnings so a
+transient outage does not make the repository unhealthy.
 """
 
 from __future__ import annotations
@@ -32,7 +32,6 @@ REFERENCE_LINK_RE = re.compile(
 )
 AUTOLINK_RE = re.compile(r"<(https?://[^>\s]+)>")
 
-SOFT_HTTP_CODES = {401, 403, 408, 425, 429}
 HARD_HTTP_CODES = {404, 410}
 USER_AGENT = "llm-queries-link-check/1.0 (+https://github.com/djeada/llm-queries)"
 
@@ -79,36 +78,36 @@ def discover_links() -> dict[str, list[str]]:
     return sources
 
 
-def request_url(url: str, timeout: float) -> tuple[str, int | None, str]:
+def open_url(url: str, method: str, timeout: float) -> tuple[int, str]:
     headers = {"User-Agent": USER_AGENT, "Accept": "*/*"}
+    if method == "GET":
+        headers["Range"] = "bytes=0-0"
+    request = urllib.request.Request(url, headers=headers, method=method)
+    with urllib.request.urlopen(request, timeout=timeout) as response:
+        return response.getcode(), response.geturl()
 
-    for method in ("HEAD", "GET"):
-        request_headers = dict(headers)
-        if method == "GET":
-            request_headers["Range"] = "bytes=0-0"
-        request = urllib.request.Request(
-            url,
-            headers=request_headers,
-            method=method,
-        )
-        try:
-            with urllib.request.urlopen(request, timeout=timeout) as response:
-                code = response.getcode()
-                return "ok", code, response.geturl()
-        except urllib.error.HTTPError as exc:
-            if method == "HEAD" and exc.code in {400, 405, 501}:
-                continue
-            if exc.code in HARD_HTTP_CODES:
-                return "broken", exc.code, url
-            if exc.code in SOFT_HTTP_CODES or exc.code >= 500:
-                return "warning", exc.code, url
-            return "warning", exc.code, url
-        except (urllib.error.URLError, TimeoutError, OSError) as exc:
-            if method == "HEAD":
-                continue
-            return "warning", None, str(exc)
 
-    return "warning", None, "no usable response"
+def request_url(url: str, timeout: float) -> tuple[str, int | None, str]:
+    """Classify one URL as ok, broken, or warning.
+
+    HEAD is only a cheap first attempt. Some servers (Kaggle, for one) answer
+    HEAD with 404 while serving the same URL normally to GET, so any HEAD
+    failure falls through to a ranged GET and only the GET result can mark a
+    link broken.
+    """
+    try:
+        code, final_url = open_url(url, "HEAD", timeout)
+        return "ok", code, final_url
+    except (urllib.error.URLError, TimeoutError, OSError):
+        pass  # HTTPError is a URLError subclass; let GET decide.
+
+    try:
+        code, final_url = open_url(url, "GET", timeout)
+        return "ok", code, final_url
+    except urllib.error.HTTPError as exc:
+        return ("broken" if exc.code in HARD_HTTP_CODES else "warning"), exc.code, url
+    except (urllib.error.URLError, TimeoutError, OSError) as exc:
+        return "warning", None, str(exc)
 
 
 def main() -> int:

@@ -4,7 +4,7 @@
 
 
 Comprehensive 456-page analysis by Stanford University’s Human-Centered AI Institute
-Link: [AI Index Report 2025](https://hai-production.s3.amazonaws.com/files/hai_ai_index_report_2025.pdf)
+Link: [AI Index Report 2025](https://hai.stanford.edu/ai-index/2025-ai-index-report)
 
 ## Benchmark performance & capabilities
 
