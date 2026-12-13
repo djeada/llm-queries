@@ -100,12 +100,6 @@ Do not hand-edit either file.
 Normal PR CI checks structure. A scheduled job runs strict freshness checks so
 time itself can make CI fail when a supposedly current guide becomes overdue.
 
-## Design principle
-
-A file can be **useful but historical**. The architecture makes that state
-explicit instead of forcing maintainers to either delete old material or leave
-it looking current.
-
 ## Executable evaluations
 
 Machine-readable cases live under `evaluations/specs/`. The provider-neutral
@@ -120,5 +114,8 @@ vendor or serving stack.
 
 Internal links are checked on every pull request. External source links are
 audited by `scripts/check_external_links.py` on the scheduled maintenance run.
-Only hard missing responses such as HTTP 404/410 fail that check; authentication
-blocks, rate limits, and transient network/server failures are warnings.
+
+A link fails the check only when a `GET` request returns HTTP 404 or 410. `HEAD`
+is used as a cheap first attempt but is never trusted on its own, because some
+servers reject it for pages they serve normally. Authentication blocks, rate
+limits, and transient network or server failures are warnings.

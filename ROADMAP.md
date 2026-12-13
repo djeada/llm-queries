@@ -3,17 +3,6 @@
 The goal is not to collect every AI note. The goal is to keep a small,
 inspectable knowledge base that stays useful as tools and models change.
 
-## Now: maintenance architecture
-
-- [x] Separate prompts, skills, evaluations, setup guides, snapshots, and projects
-- [x] Add generated navigation instead of hand-maintained global indexes
-- [x] Validate internal links in CI
-- [x] Track content lifecycle and freshness explicitly
-- [x] Replace stale local-model recommendation tables with reproducible selection guidance
-- [x] Add structured result recording for evaluations
-- [x] Add a small evaluation runner for text/JSON test cases
-- [x] Add project-level smoke tests where runnable projects exist
-
 ## Next: evaluation-first content
 
 Prioritize content that produces observable, repeatable results:
@@ -42,7 +31,7 @@ Maintain a deliberately small set of current guides:
 Version-specific guides should have a review interval. Old guides should move to
 `snapshots/` when they stop being current.
 
-## Content we should avoid accumulating
+## Content to avoid accumulating
 
 - static "best models" leaderboards
 - unsourced product comparisons
@@ -53,8 +42,6 @@ Version-specific guides should have a review interval. Old guides should move to
 - project code without a README and status
 
 ## Definition of healthy
-
-The repository is healthy when:
 
 1. CI passes.
 2. `CONTENT_HEALTH.md` has no overdue active version-sensitive content.
