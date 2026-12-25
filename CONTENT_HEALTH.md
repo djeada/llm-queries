@@ -17,8 +17,8 @@ material is current.
 
 | File | Last verified | Review every | Next review |
 | --- | --- | ---: | --- |
-| [local_setup_guides/local-coding-agents.md](local_setup_guides/local-coding-agents.md) | 2026-09-27 | 120 days | 2027-01-25 |
-| [local_setup_guides/local_models_intro.md](local_setup_guides/local_models_intro.md) | 2026-09-27 | 120 days | 2027-01-25 |
+| [local_setup_guides/local-coding-agents.md](local_setup_guides/local-coding-agents.md) | 2026-12-24 | 120 days | 2027-04-23 |
+| [local_setup_guides/local_models_intro.md](local_setup_guides/local_models_intro.md) | 2026-12-24 | 120 days | 2027-04-23 |
 | [local_setup_guides/qwen-flash-next.md](local_setup_guides/qwen-flash-next.md) | 2026-10-03 | 120 days | 2027-01-31 |
 
 ## Needs review

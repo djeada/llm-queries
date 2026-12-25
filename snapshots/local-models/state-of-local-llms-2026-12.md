@@ -2,7 +2,7 @@
 
 > **Status:** historical snapshot  
 > **Original topic:** open-weight models, quantization, runtimes, hardware, agents, and generative media for local use  
-> **Researched:** 2026-12-13
+> **Researched:** 2026-12-13, with [additions from 2026-12-24](#additions-2026-12-24)
 
 This file is a dated record of the local-LLM landscape in December 2026. Model
 names, prices, and runtime flags change within weeks, so use it for orientation
@@ -280,6 +280,52 @@ Common community vocabulary [J]:
 | **Benchmaxxing** | Tuning a model to look good on benchmarks |
 
 See also the repository [glossary](../../docs/glossary.md).
+
+## Additions, 2026-12-24
+
+The text above is unchanged. These points were added eleven days later, all from
+primary sources [P] unless marked.
+
+**New or missing models** (dates are Hugging Face upload dates):
+
+| Model | Date | Licence | Notes |
+| --- | --- | --- | --- |
+| GLM-5.4 | Dec 1 | custom | 754B; out of reach at home |
+| Muse-Glimmer-1.5-30B | Dec 10 | Apache 2.0 | Successor of the 30B in the table above |
+| DeepSeek-V4.1-Flash-1214 | Dec 12 | MIT | 763B; newer checkpoint of V4.1-Flash |
+| SmolSwarm-9B | Dec 15 | not checked | |
+| NemoChonk Nano and Flash (previews) | Dec 16 | custom | Nano is 95B in total, 7B active |
+| loyal-6gb | Dec 16 | Apache 2.0 | |
+| Nemotron-Labs-Cascade-3-30B-A3B | Dec 18 | not checked | |
+| Nemotron-Labs-Dory2.0-4B, Hy4.1-flash | Dec 22 | not checked | |
+
+**Tools:**
+
+- **llama.cpp now has versioned releases** next to its `b…` builds, which settles
+  the open question below: [v1.2.0](https://github.com/ggml-org/llama.cpp/releases/tag/v1.2.0)
+  is from 2026-12-16. The commands are `llama serve` and `llama cli`, the default
+  port is 9931 instead of 8080, and there is a small official app for Mac and
+  Windows at [llama.app](https://llama.app/).
+- **The llama.cpp team belongs to Hugging Face** since
+  [2026-02-20](https://huggingface.co/blog/ggml-joins-hf). The project stays open
+  source.
+- **Products spread across layers.** LM Studio now leads with
+  [Bionic](https://lmstudio.ai/), its own agent. Unsloth has a
+  [desktop app](https://github.com/unslothai/unsloth) that runs models as well as
+  training them. Hermes Agent
+  [downloads and manages llama.cpp itself](https://hermesagent.com/docs/user-guide/local-models)
+  and refuses files below 4 bits.
+- **Ollama refuses GGUF models that are split into several files**, such as
+  Unsloth's Qwen4-35B-A3B, when they are named by their Hugging Face address
+  (HTTP 400 when asked on 2026-12-24).
+
+**Harnesses can now be compared.** The
+[Harness Leaderboard](https://huggingface.co/spaces/harness-hub/harness-leaderboard)
+runs the same open weights in 25 harnesses. Qwen4-35B-A3B solved 48% to 62% of the
+tasks depending on the harness; in one harness, different models ranged from 24% to
+73%. Its models run with 8-bit weights on servers, so this does not replace the
+missing measurement of quantized models at home. Details are in
+[Local Models with Coding Agents](../../local_setup_guides/local-coding-agents.md#2-how-much-the-harness-matters).
 
 ## Open questions
 
