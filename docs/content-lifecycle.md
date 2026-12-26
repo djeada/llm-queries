@@ -101,13 +101,19 @@ The registry stores:
 }
 ```
 
-Index READMEs are excluded because they describe directories rather than
-individual content artifacts.
+Each blog post also has a one-line `summary` for the [blog index](../blog/README.md).
+Classify the substance of the post. A tip about checking a quotation can be
+evergreen. A walkthrough tied to specific commands needs a verification
+date. A comparison of recorded model runs should preserve its original date,
+settings and source data.
+
+Index READMEs at the top of each managed directory are excluded. Individual
+project READMEs are registered with the experiments they describe.
 
 ## Generated files
 
-`CATALOG.md` and `CONTENT_HEALTH.md` are generated from the registry; do not
-edit them by hand. Run `make generate` after changing content, `make check` to
+`blog/README.md`, `CATALOG.md` and `CONTENT_HEALTH.md` are generated from the
+registry and Markdown. Run `make generate` after changing content, `make check` to
 validate, and `make freshness` to test review deadlines. Underlying commands are
 in the [`Makefile`](../Makefile).
 

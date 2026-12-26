@@ -23,6 +23,9 @@ This directory is separate from `prompts/` and `local_setup_guides/`:
 
 ## Executable core suite
 
+For a complete offline example, follow [two models with the same score](../blog/guides/compare-runs.md).
+You’ll change two example replies and see which previously passing case broke.
+
 The repository includes a dependency-free runner:
 
 ```bash

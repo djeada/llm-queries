@@ -8,7 +8,7 @@ BASE ?= origin/main
 help:
 	@echo "llm-queries maintenance targets:"
 	@echo "  make check           Run repository, eval-runner, and project checks"
-	@echo "  make generate        Refresh generated catalog and health reports"
+	@echo "  make generate        Refresh blog index, catalog and health report"
 	@echo "  make freshness       Enforce review deadlines for current content"
 	@echo "  make check-evals     Validate and regression-test executable eval specs"
 	@echo "  make check-projects  Run checks for runnable projects"

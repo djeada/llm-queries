@@ -1,67 +1,65 @@
-# llm-queries
+# LLM Queries
 
 [![License](https://img.shields.io/github/license/djeada/llm-queries?color=2a9d8f)](LICENSE)
 [![Content quality](https://github.com/djeada/llm-queries/actions/workflows/content-quality.yml/badge.svg)](https://github.com/djeada/llm-queries/actions/workflows/content-quality.yml)
 
-A maintained knowledge base for prompts, LLM workflow skills, evaluations,
-local setup guides, dated references, teaching material, and small experiments.
+Practical writing about large language models, from your first prompt to a
+side-by-side model comparison. Try the examples in a chat, copy a prompt
+for your own work, or follow a tool call all the way to the change it made.
 
-AI tooling ages quickly, so content is classified by how fast it goes stale:
-evergreen concepts, version-sensitive guides, experimental evaluations, and
-historical snapshots are tracked differently instead of sharing one pile of
-Markdown. See the [content lifecycle](docs/content-lifecycle.md).
+**[Browse the blog](blog/README.md)** · [Tips](blog/README.md#tips) ·
+[Guides](blog/README.md#guides) · [Comparisons](blog/README.md#comparisons) ·
+[Field notes](blog/README.md#field-notes) · [Full catalog](CATALOG.md)
 
 ## Start here
 
-| Goal | Go to |
-| --- | --- |
-| Reuse a prompt | [Prompts](prompts/README.md) |
-| Debug or design an LLM workflow | [Skills](skills/README.md) |
-| Run a repeatable capability test | [Evaluations](evaluations/README.md) |
-| Run models or coding agents locally | [Local setup guides](local_setup_guides/README.md) |
-| Benchmark a coding agent on real repository tasks | [Coding agent benchmark](projects/coding-agent-benchmark/README.md) |
-| Drive Blender with a small local model | [Blender MCP with small models](projects/blender-mcp-small-models/README.md) |
-| Watch a local model play Snake | [Snake LLM](projects/snake-llm/README.md) |
-| Browse everything | [Content catalog](CATALOG.md) |
-| See what needs maintenance | [Content health](CONTENT_HEALTH.md) |
+**New to LLMs?** Try [a first prompt you can check in a minute](blog/guides/first-prompt.md).
+Four lines of meeting notes are enough to see whether a model can tell a
+question from a commitment.
+
+| I want to… | Read | Try it |
+| --- | --- | --- |
+| Edit a draft in my own voice | [Keep the “if”](blog/tips/keep-the-facts.md) | [Article revision prompt](prompts/text/improve_article.md) |
+| Fix an unreliable prompt | [Two nearly identical questions](blog/guides/debug-a-prompt.md) | [Prompt debugging worksheet](skills/prompt_debugging.md) |
+| Get reliable answers from documents | [Paste the text or retrieve passages?](blog/comparisons/context-or-retrieval.md) | [RAG quality audit](skills/rag_quality_audit.md) |
+| Choose where to run a model | [Local vs hosted costs](blog/comparisons/local-or-hosted.md) | [Running models locally](local_setup_guides/local_models_intro.md) |
+| Compare models on the same tasks | [Two scores of 6/7](blog/guides/compare-runs.md) | [Evaluation runner](evaluations/README.md) |
+| Review what a coding agent changed | [The tests already passed](blog/field-notes/coding-agent-tests.md) | [Coding agent benchmark](projects/coding-agent-benchmark/README.md) |
+
+## Inside the experiments
+
+- **[Qwen3 4B vs 8B in Blender](blog/comparisons/qwen3-in-blender.md)** — Both runs passed every check. Only one made an extra cube. Inspect the [recorded runs](projects/blender-mcp-small-models/REPORT.md) or [run the experiment](projects/blender-mcp-small-models/README.md).
+- **[Who told the snake to turn up?](blog/field-notes/snake-fallback.md)** — Two scripted moves produce the same reply. Trace the decision, then [play Snake with a local model](projects/snake-llm/README.md).
 
 ## Layout
 
-| Directory | Contents | Lifecycle |
-| --- | --- | --- |
-| `prompts/` | Reusable task instructions | Mostly evergreen |
-| `skills/` | Reusable LLM workflow procedures | Evergreen or version-sensitive |
-| `evaluations/` | Capability tests with observable pass criteria | Experimental |
-| `local_setup_guides/` | Commands intended to work now | Version-sensitive |
-| `projects/` | Self-contained runnable experiments | Per project |
-| `resources/` | Summaries of and notes on external sources | Dated |
-| `course_reviews/` | Course notes and reviews | Historical |
-| `slides/` | Teaching material | Evergreen or historical |
-| `snapshots/` | Superseded guidance kept for reference | Historical |
-| `docs/` | Architecture, lifecycle policy, glossary | Maintained |
-
-Every content document is registered in
-[`content-registry.json`](content-registry.json) with its kind, freshness class,
-status, and review interval. [`CATALOG.md`](CATALOG.md) and
-[`CONTENT_HEALTH.md`](CONTENT_HEALTH.md) are generated from it; do not edit
-them by hand. The design is described in [`docs/architecture.md`](docs/architecture.md).
+| Collection | What you’ll find |
+| --- | --- |
+| [Blog](blog/README.md) | Short tips, worked guides, comparisons and field notes |
+| [Prompts](prompts/README.md) | Templates for writing, study, job applications, 3D scenes and more |
+| [Skills](skills/README.md) | Reusable procedures for debugging prompts, planning context and designing tools |
+| [Evaluations](evaluations/README.md) | Runnable cases and manual tests with pass criteria |
+| [Local setup guides](local_setup_guides/README.md) | Installation and configuration steps with verification dates |
+| [Projects](projects/) | Self-contained experiments with their own setup instructions |
+| [Teaching slides](slides/) | [LLM fundamentals](slides/what_are_llms.md), [prompting](slides/intro_to_prompts.md), [embeddings](slides/what_are_token_embeddings.md) and more |
+| [Resources](resources/README.md), [course reviews](course_reviews/README.md) and [snapshots](snapshots/README.md) | Dated reading notes and superseded guidance |
+| [Documentation](docs/) | [Glossary](docs/glossary.md), [architecture](docs/architecture.md) and [content lifecycle](docs/content-lifecycle.md) |
 
 ## Maintenance
 
+To [write a post](CONTRIBUTING.md#blog-posts) or add a resource, register it in
+[content-registry.json](content-registry.json). The [blog index](blog/README.md),
+[catalog](CATALOG.md) and [content health report](CONTENT_HEALTH.md) are generated.
+
 ```bash
-make check      # content, eval-runner, and project checks (what PR CI runs)
-make generate   # refresh CATALOG.md and CONTENT_HEALTH.md after adding, moving, or removing content
-make help       # all targets
+make generate   # refresh the indexes and health report
+make check      # validate content, evaluations and projects
+make help       # show all maintenance commands
 ```
 
-Pull requests also check external links in the Markdown they change
-(`make check-changed-links`). A weekly scheduled run, which can also be started
-by hand from the Actions tab, enforces review deadlines on active
-version-sensitive guides (`make freshness`) and checks every external link
-(`make check-links`), so a repository can turn unhealthy purely because time
-passed. Contribution rules are in [`CONTRIBUTING.md`](CONTRIBUTING.md); the
-direction of the repository is in the [roadmap](ROADMAP.md) and the
-[glossary](docs/glossary.md) defines the terminology used throughout.
+Pull requests also check external links in changed Markdown. Weekly checks
+cover all links and review deadlines for active version-sensitive material.
+See [Contributing](CONTRIBUTING.md) and the [roadmap](ROADMAP.md).
 
 ## License
 

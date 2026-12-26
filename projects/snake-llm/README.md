@@ -5,6 +5,9 @@
 
 This directory is a self-contained copy of the Snake game with the optional local Ollama controller. It does not depend on the personal website repo.
 
+To see how a fallback can hide a bad move, try [Who told the snake to turn up?](../../blog/field-notes/snake-fallback.md).
+The example runs without a model.
+
 ## Requirements
 
 - Node.js 18 or newer
