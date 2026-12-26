@@ -8,23 +8,24 @@ testability**, not for application packaging.
 
 ```mermaid
 flowchart TD
-    P[Prompts] --> R[content-registry.json]
-    S[Skills] --> R
-    E[Evaluations] --> R
-    G[Current guides] --> R
-    D[Maintained docs] --> R
-    X[Snapshots / dated references] --> R
-    J[Projects] --> R
-
-    R --> C[CATALOG.md]
-    R --> H[CONTENT_HEALTH.md]
-    R --> V[scripts/repo_check.py]
-
-    V --> CI[Pull-request CI]
+    B[Markdown files] --> V[scripts/repo_check.py]
+    R[content-registry.json] --> V
+    V --> I[blog/README.md]
+    V --> C[CATALOG.md]
+    V --> H[CONTENT_HEALTH.md]
+    V --> CI[Pull-request checks]
     V --> W[Scheduled freshness check]
 ```
 
 ## Responsibilities
+
+### `blog/`
+
+Reader-facing articles grouped by format. Tips cover one change, guides
+walk through a task, comparisons help readers choose and field notes
+examine project evidence. Link to the underlying templates and experiments
+so their instructions and data stay in one place. See the
+[post guidelines](../CONTRIBUTING.md#blog-posts).
 
 ### `prompts/`
 
@@ -72,15 +73,17 @@ for every non-index content document:
 - status
 - review interval
 - last verification date when applicable
+- a one-line summary for blog posts
 
 The registry is intentionally separate from Markdown so old documents do not
 need large metadata-only edits.
 
 ## Generated surfaces
 
-Two files are generated from the tree and registry:
+Three files are generated from the tree and registry.
 
-- `CATALOG.md` — discoverability
+- `blog/README.md` — posts grouped by directory, with titles and summaries
+- `CATALOG.md` — all registered documents, using each file’s first level-1 heading
 - `CONTENT_HEALTH.md` — maintenance state
 
 Do not hand-edit either file.
@@ -91,6 +94,7 @@ Do not hand-edit either file.
 
 - local Markdown links
 - registry coverage and valid metadata
+- post location, single title and summary
 - visible lifecycle banners for non-active content
 - source provenance for historical material
 - minimum prompt structure

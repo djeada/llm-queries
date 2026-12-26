@@ -4,6 +4,9 @@
 
 A small, provider-neutral benchmark for coding agents that edit a repository.
 
+For a worked example, [score three versions of the same cache](../../blog/field-notes/coding-agent-tests.md)
+and see which bugs the public tests miss.
+
 Each case contains a seed repository with a concrete issue. The harness copies
 only that seed into a fresh workspace, initializes Git, sends the issue text to
 an agent command, and scores the resulting workspace with checks kept outside

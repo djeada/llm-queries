@@ -6,17 +6,20 @@ material is current.
 
 ## Summary
 
-- Registered content files: **58**
-- Active: **29**
+- Registered content files: **70**
+- Active: **39**
 - Experimental: **14**
 - Needs review: **0**
-- Historical / archived: **15**
-- Version-sensitive: **17**
+- Historical / archived: **17**
+- Version-sensitive: **20**
 
 ## Active version-sensitive content
 
 | File | Last verified | Review every | Next review |
 | --- | --- | ---: | --- |
+| [blog/field-notes/coding-agent-tests.md](blog/field-notes/coding-agent-tests.md) | 2026-12-26 | 120 days | 2027-04-25 |
+| [blog/field-notes/snake-fallback.md](blog/field-notes/snake-fallback.md) | 2026-12-26 | 120 days | 2027-04-25 |
+| [blog/guides/compare-runs.md](blog/guides/compare-runs.md) | 2026-12-26 | 120 days | 2027-04-25 |
 | [local_setup_guides/local-coding-agents.md](local_setup_guides/local-coding-agents.md) | 2026-12-24 | 120 days | 2027-04-23 |
 | [local_setup_guides/local_models_intro.md](local_setup_guides/local_models_intro.md) | 2026-12-24 | 120 days | 2027-04-23 |
 | [local_setup_guides/qwen-flash-next.md](local_setup_guides/qwen-flash-next.md) | 2026-10-03 | 120 days | 2027-01-31 |
@@ -44,6 +47,8 @@ _None._
 
 ## Historical / dated material
 
+- [blog/comparisons/qwen3-in-blender.md](blog/comparisons/qwen3-in-blender.md)
+- [blog/field-notes/blender-tool-calls.md](blog/field-notes/blender-tool-calls.md)
 - [course_reviews/anthropic-api-fundamentals.md](course_reviews/anthropic-api-fundamentals.md)
 - [course_reviews/anthropic-prompt-engineering.md](course_reviews/anthropic-prompt-engineering.md)
 - [course_reviews/hugging-face-agents.md](course_reviews/hugging-face-agents.md)

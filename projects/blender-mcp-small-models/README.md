@@ -17,8 +17,9 @@ Short version; the numbers and caveats are in [REPORT.md](REPORT.md).
 - **List the tools directly.** The server's default `compact` profile hides most tools behind search and invoke
   calls. Small models fail at that step (invented action names, early stopping). Advertising the everyday tool groups
   instead (48 tools, about 7.7k prompt tokens, no search tools, no Python) made the same models finish tasks.
-- **`qwen3:4b` (2.5 GB) passed all six tasks** it was run on, with thinking off. `qwen3:8b` also passed all five it
-  was run on, more slowly. `qwen2.5:7b` is the fastest but loops on some tasks. `qwen2.5:3b` is unreliable.
+- **`qwen3:4b` (2.5 GB) passed all six tasks** in the warm v2 run with thinking off. On the five shared v2 tasks,
+  it and `qwen3:8b` passed the same checks in [similar total time](../../blog/comparisons/qwen3-in-blender.md).
+  `qwen2.5:7b` looped on one task. `qwen2.5:3b` passed two of five with v1.
 - **A short, explicit system prompt matters.** Without it, models repeated whole sequences or dropped details such as
   a color.
 - **Keep each prompt to about six tool calls.** Longer prompts made the models start over and create duplicates.
@@ -41,18 +42,18 @@ model does exactly what is asked. Details and failure descriptions are in [REPOR
 | `Add a point light named Lamp at location (0, 0, 4).` | 1 | no | yes | yes | yes |
 | `Create a cube named Parcel and export the scene as a GLB file to <path>` | 2 | yes | yes | yes | yes |
 | `Create a cube named Gift and give it a red material.` | 3 | no | yes | yes | yes |
-| `Create a cube named Box and a sphere named Ball, then move Ball up by 2 units on the Z axis.` | 3 | yes | **no** (repeats the work) | yes | yes |
+| `Create a cube named Box and a sphere named Ball, then move Ball up by 2 units on the Z axis.` | 3 | yes | **no** (moved Ball twice) | yes | yes |
 | `Create a cylinder named Pillar, move it to x=3, and scale it to be twice as tall.` | 3 | not run | not run | yes | not run |
 | `Create a cube named Crate, give it a bevel modifier, then create a brown material and assign it to Crate.` | 4 to 5 | no | yes (after 1 error) | yes | yes |
 
 Reading the table:
 
-- **Everything with one to three plain steps** worked for the three larger models, except that `qwen2.5:7b` tends to
-  run a two-object prompt twice. `qwen2.5:3b` drops details (the color) and failed three of the five prompts it was run on.
+- **One to three plain steps** passed the checks for the three larger models except when `qwen2.5:7b`
+  moved Ball twice. `qwen2.5:3b` missed details such as the color and failed three of five prompts.
 - **Four to five steps** still worked for the three larger models; `qwen2.5:7b` made one tool call error on the way.
 - All results come from single deterministic runs. A "no" means it failed once under these settings, not always.
 
-Longer prompts, `qwen3:4b` only (the best of the models tested):
+Longer prompts were tried only with `qwen3:4b`.
 
 | Prompt | Calls | Result |
 | --- | ---: | --- |
@@ -61,17 +62,14 @@ Longer prompts, `qwen3:4b` only (the best of the models tested):
 | Whole snowman in one sentence, no coordinates | 16 | Everything was created, but stacked along the wrong axis (Y) and the light was placed at 100 units |
 | Whole snowman in one prompt, with coordinates | more than 20 | **Started over** after the first pass; duplicates and a final reply that was reasoning, not DONE |
 
-**Rule of thumb for these models:** up to about six or seven tool calls per prompt is reliable; past about ten the
-model tends to begin again after the last result and build everything twice. Spatial details are not inferred: give
-coordinates and sizes in the prompt, because "stack three spheres" produced a row, not a tower. Not tested: `qwen3:8b`
-on prompts longer than five calls.
+In these trials, shorter prompts helped, though even seven planned calls left duplicates once.
+Give coordinates and sizes in the prompt. Asking the model to stack three spheres produced a row along Y.
 
 ## Example: a snowman with qwen3:4b
 
-`qwen3:4b` was the best model in this run: it passed every task it was given, fits entirely on an 8 GB GPU (2.5 GB)
-and took about as long per task as `qwen3:8b`, which passed the same five tasks and needs twice the memory. The snowman
-is built in six short prompts, one conversation each, in order. Every prompt is at most seven tool calls and names the
-objects and numbers explicitly. Sizes are diameters.
+The snowman uses the smaller of the two Qwen3 models that passed the five shared v2 tasks.
+Use six short prompts in order, one conversation each. Each prompt plans for at most seven tool calls
+and names the objects and numbers explicitly. Sizes are diameters.
 
 Start from an empty scene (`python3 scene.py reset`), then:
 

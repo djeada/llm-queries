@@ -1,6 +1,102 @@
 {
   "schema_version": 1,
   "entries": {
+    "blog/comparisons/context-or-retrieval.md": {
+      "kind": "post",
+      "summary": "Try a four-paragraph library handbook and see which search misses the rule that decides the deadline.",
+      "freshness": "evergreen",
+      "status": "active",
+      "review_days": 365,
+      "last_verified": null
+    },
+    "blog/comparisons/local-or-hosted.md": {
+      "kind": "post",
+      "summary": "Calculate the cost of 100 conference cards and see how a minute of editing changes the decision.",
+      "freshness": "evergreen",
+      "status": "active",
+      "review_days": 365,
+      "last_verified": null
+    },
+    "blog/comparisons/qwen3-in-blender.md": {
+      "kind": "post",
+      "summary": "Compare the calls and timings for five tasks. Find the extra cube that passed every check.",
+      "freshness": "dated",
+      "status": "historical",
+      "review_days": null,
+      "last_verified": null
+    },
+    "blog/field-notes/blender-tool-calls.md": {
+      "kind": "post",
+      "summary": "Read the replies in order and spot the moment an agent should have stopped.",
+      "freshness": "dated",
+      "status": "historical",
+      "review_days": null,
+      "last_verified": null
+    },
+    "blog/field-notes/coding-agent-tests.md": {
+      "kind": "post",
+      "summary": "Run three versions of the same cache and see why a one-character fix still misses two requirements.",
+      "freshness": "version-sensitive",
+      "status": "active",
+      "review_days": 120,
+      "last_verified": "2026-12-26"
+    },
+    "blog/field-notes/snake-fallback.md": {
+      "kind": "post",
+      "summary": "Send three scripted decisions through a game controller and find out which moves came from the proxy.",
+      "freshness": "version-sensitive",
+      "status": "active",
+      "review_days": 120,
+      "last_verified": "2026-12-26"
+    },
+    "blog/guides/compare-runs.md": {
+      "kind": "post",
+      "summary": "Use the offline evaluation runner to find the wrong name hidden behind two identical pass rates.",
+      "freshness": "version-sensitive",
+      "status": "active",
+      "review_days": 120,
+      "last_verified": "2026-12-26"
+    },
+    "blog/guides/debug-a-prompt.md": {
+      "kind": "post",
+      "summary": "Route six booking messages and catch the difference between asking about a policy and asking someone to act.",
+      "freshness": "evergreen",
+      "status": "active",
+      "review_days": 365,
+      "last_verified": null
+    },
+    "blog/guides/first-prompt.md": {
+      "kind": "post",
+      "summary": "Turn four lines of garden club notes into a packing list, then change one line to test your prompt.",
+      "freshness": "evergreen",
+      "status": "active",
+      "review_days": 365,
+      "last_verified": null
+    },
+    "blog/tips/check-a-citation.md": {
+      "kind": "post",
+      "summary": "A train timetable explains why a perfectly accurate quote can answer the wrong question.",
+      "freshness": "evergreen",
+      "status": "active",
+      "review_days": 365,
+      "last_verified": null
+    },
+    "blog/tips/fresh-chat.md": {
+      "kind": "post",
+      "summary": "Carry a venue change and an open question into a new conversation without copying every draft.",
+      "freshness": "evergreen",
+      "status": "active",
+      "review_days": 365,
+      "last_verified": null
+    },
+    "blog/tips/keep-the-facts.md": {
+      "kind": "post",
+      "summary": "Trim a cycling club update without turning an estimate into a promise or cutting the joke.",
+      "freshness": "evergreen",
+      "status": "active",
+      "review_days": 365,
+      "last_verified": null
+    },
     "course_reviews/anthropic-api-fundamentals.md": {
       "kind": "course-review",
       "freshness": "dated",

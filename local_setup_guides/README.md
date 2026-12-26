@@ -5,6 +5,9 @@ coding-agent workflows. Benchmarks and MCP tests live in
 [`evaluations/`](../evaluations/); superseded setup notes live in
 [`snapshots/`](../snapshots/).
 
+Before installing anything, [compare local and hosted inference](../blog/comparisons/local-or-hosted.md)
+on one task, including the cost of reviewing the output.
+
 ## Current guides
 
 | Guide | Purpose | Last verified |

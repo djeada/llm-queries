@@ -4,6 +4,9 @@ Reusable prompt templates for concrete tasks. Each prompt states its inputs,
 constraints, and expected output clearly enough to evaluate. The full list is in
 the [catalog](../CATALOG.md).
 
+New to prompting? [Turn four notes into a packing list](../blog/guides/first-prompt.md).
+For editing, try [shortening a draft while preserving a condition](../blog/tips/keep-the-facts.md).
+
 | Category | Purpose |
 | --- | --- |
 | [Blender](blender/) | Small scene-generation and simulation tests |

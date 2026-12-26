@@ -53,8 +53,8 @@ Ollama to reload the model every turn, so its runtimes (79 to 632 s) are not com
 ## Result 2: model comparison
 
 48 tools listed, five tasks, at most 8 turns, no probe. Two system prompts:
-**v1** is one sentence ("complete the task by calling the tools, then reply DONE"); **v2** adds three rules: put every
-detail of the task into the arguments, never repeat a call that succeeded, reply DONE when finished
+**v1** asks the model to complete the task with tools and reply DONE. **v2** specifies how to include
+task details, move on after a successful call, stop when finished and use the bridge transport
 (full text in [`scripts/_config.py`](scripts/_config.py)).
 
 Tasks passed out of five, and mean quality:
@@ -74,15 +74,17 @@ What failed:
 
 | Model, prompt | Task | What happened |
 | --- | --- | --- |
-| qwen2.5:7b, v1 and v2 | two-shapes | Ran the whole sequence twice, so Ball was moved to Z = 4. In v2 it looped to the turn limit (32 calls, 14 errors). In v1 its basic-prop also looped to the turn limit (25 calls, 7 errors) but ended with all checks passing. |
-| qwen3:4b, v1 | two-shapes | 15 calls: recreated both shapes and moved Ball twice. |
+| qwen2.5:7b, v1 | two-shapes | Repeated the entire sequence, moving Ball to Z = 4. |
+| qwen2.5:7b, v2 | two-shapes | After reaching Z = 2, made 28 camera, view and render calls, then moved Ball to Z = 4. Hit the turn limit with 32 calls and 14 errors. |
+| qwen2.5:7b, v1 | basic-prop | Hit the turn limit with 25 calls and 7 errors but passed every scene check. |
+| qwen3:4b, v1 | two-shapes | [15 calls](results/qwen3-4b__direct48__v1.json), including five moves of Ball, ending at Z = 10. |
 | qwen3:8b, v1 | red-cube | Created a material named "Red Material" and never passed a color. |
 | qwen3:8b, v1 | export | Tried `transport: "headless"` first, which the policy blocks, then switched to the bridge. Passed after 3 errors. |
 | qwen2.5:3b, v1 | red-cube, basic-prop, add-light | Wrong or missing arguments: 6 tool errors on red-cube, and add-light failed all three checks after a single call. |
 
-The pass counts are small numbers from single deterministic runs, so a 4/5 against a 5/5 is a hint, not a ranking.
-The consistent finding is that qwen3:4b and qwen3:8b follow instructions better here than qwen2.5:7b, and that rule
-wording changed the outcome for the same model.
+These are single runs. With v2, both Qwen3 runs passed all five tasks. The checks missed an extra cube
+in the 4B run. See the [4B and 8B transcripts side by side](../../blog/comparisons/qwen3-in-blender.md)
+and the [step-by-step account of the repeated move](../../blog/field-notes/blender-tool-calls.md).
 
 ### Speed
 
@@ -99,10 +101,9 @@ model already loaded and six tasks (including `pillar`).
 | export | 37 | 25 | 32 | 3 |
 | pillar | n/a | 30 | n/a | n/a |
 
-Each task takes two model turns when it goes well. The tool list is re-processed each turn: prompt
-tokens (peaks of 7.6k to 10.8k, growing with each turn). `qwen3:4b`
-stays 100% on the GPU at this context size. `qwen2.5:7b` is the fastest per turn but spent its time looping on
-two-shapes.
+Across the five shared v2 tasks, `qwen3:4b` took two turns each and `qwen3:8b` took two to six.
+Peak prompt sizes ranged from 7,721 to 12,884 tokens across the three models.
+`qwen2.5:7b` took less time on four tasks but spent 70.8 seconds on the failed two-shapes attempt.
 
 ## Result 3: how long a prompt can be
 
@@ -114,11 +115,11 @@ A single prompt that builds a whole scene was the main failure mode. With the sa
 | Same with explicit coordinates, one prompt | more than 20 | Started over after the first pass and created duplicates (4 extra objects, 3 extra materials); final reply was reasoning text, not DONE; 2 min 10 s |
 | Body, then eyes plus nose plus two materials | 7, then more than 10 | Body clean (7 calls, 34 s). The second prompt made the model repeat twice (82 s, duplicate eyes and nose) |
 | Five prompts of at most 7 calls each | 2 to 7 each | All five clean: 35, 25, 23, 25 and 25 s |
-| Six prompts, final version (adds a scarf, renders 1280 x 720) | 2 to 6 each | All six completed in 228 s in total, but prompt 1 was repeated once: duplicate, unassigned Bottom, Middle and Top objects at identical positions. The render looked clean |
+| Six prompts, final version (adds a scarf, renders 1280 x 720) | 2 to 7 planned per prompt | All six completed in 228 s in total, but the first step left duplicate, unassigned Bottom, Middle and Top objects at identical positions. The render looked clean |
 
-So: about **six or seven tool calls per prompt** is where this model stays reliable. Beyond that it tends to start
-over after the last result and make the scene twice. Splitting the work into stages fixed it in most runs but not
-all; resetting and rerunning a stage that duplicated is cheap (`scripts/scene.py reset`).
+Short stages helped in these runs, though even a seven-call stage left duplicates.
+Inspect the object list after each stage. If you need to repeat one, restore a saved copy from before it.
+`scripts/scene.py reset` clears the entire scene, so use it only to start over in a disposable instance.
 
 ## Result 4: facts about the tools that changed the prompts
 
