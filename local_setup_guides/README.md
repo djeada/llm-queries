@@ -9,8 +9,8 @@ coding-agent workflows. Benchmarks and MCP tests live in
 
 | Guide | Purpose | Last verified |
 | --- | --- | --- |
-| [Running Models Locally](local_models_intro.md) | Runtime/model selection, sizing, API use, reproducible benchmarking | 2026-09-27 |
-| [Local Models with Coding Agents](local-coding-agents.md) | Ollama `launch` integrations for coding agents | 2026-09-27 |
+| [Running Models Locally](local_models_intro.md) | Start here: what models, quants, runtimes and harnesses are, how to choose a file that fits, and how to run it with enough context | 2026-12-24 |
+| [Local Models with Coding Agents](local-coding-agents.md) | What a harness does, how much it matters, and how to connect one to a local model | 2026-12-24 |
 | [Qwen3.8-Flash-Next](qwen-flash-next.md) | Tested RTX 5060 setup: llama.cpp CUDA, verified downloads, CPU offloading, and systemd services | 2026-10-03 |
 
 ## Experimental guides

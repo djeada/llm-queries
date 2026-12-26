@@ -18,6 +18,17 @@ concepts over product-specific defaults or parameter ranges.
   runtime-specific.
 - **Inference**: Running a trained model to produce predictions, scores, or
   generated outputs from new input.
+- **Parameters / weights**: The numbers a model consists of. Training sets them;
+  inference only reads them. "27B" means 27 billion parameters.
+- **Open-weight model**: A model whose weights can be downloaded and run
+  elsewhere. The licence still decides what use is allowed, and the training
+  data and code are often not published.
+- **Base model / instruct model**: A base model continues text. An instruct
+  (or chat) model has been trained further to follow instructions, and is what
+  most applications need.
+- **Mixture of experts (MoE)**: An architecture that uses only some of its
+  parameters for each token. Memory needs follow the total number, speed mostly
+  the active number; "35B-A3B" means 35B in total and 3B active.
 
 ## Model Training & Adaptation
 
@@ -77,7 +88,13 @@ concepts over product-specific defaults or parameter ranges.
   second or requests per second.
 - **Quantization**: Representing model weights and/or activations with reduced
   numerical precision to lower memory or compute cost, often with a quality
-  tradeoff.
+  tradeoff. A model file made this way is often called a **quant**.
+- **GGUF**: A file format that stores a model's weights, tokenizer data, and
+  settings together. It is a container: the weights inside can be at full
+  precision or quantized.
+- **Runtime / inference engine**: The program that loads model weights and
+  performs the calculations, such as llama.cpp or vLLM. It usually offers an
+  API that other programs send text to.
 - **Batching**: Processing multiple inputs or generation sequences together to
   improve hardware utilization.
 - **Streaming**: Returning partial output incrementally instead of waiting for a
@@ -107,6 +124,13 @@ concepts over product-specific defaults or parameter ranges.
 
 - **Agent**: A model-powered system that can choose or execute actions across
   multiple steps while maintaining task state.
+- **Harness**: The program around a model that supplies instructions and tools,
+  carries out the tool calls the model asks for, manages the context, and
+  enforces permissions. The same model can perform differently in different
+  harnesses.
+- **MCP (Model Context Protocol)**: An open standard for connecting tools and
+  data sources to AI applications, so that one tool works in every application
+  that supports the protocol.
 - **Tool calling / function calling**: Producing a structured request for an
   external operation such as search, code execution, database access, or an API
   call.
